@@ -1,0 +1,7 @@
+﻿dataset,samples,unique_repos,num_languages,top_languages,pct_pinned_commit,pct_evidence_or_checklist,multi_turn_or_structure,eval_medium
+RepoProbe,500,50,15,"Python(108), TypeScript(101), Shell(55)",100.0%,99.8%,单轮,atomic_weighted_checklist_10pt
+SWE-QA,720,15,1,Python(720),100.0%,75.4%,单轮,llm_judge_5dim_100pt
+StackRepoQA,1318,134,1,java(1318),0.0%,0.0%,单轮,llm_judge_4dim_10pt_vs_so_accepted
+SWE-Explore,848,203,10,"Python(547), Go(84), JavaScript(40)",0.0%,100.0%,单轮,line_ndcg500_recall_ctxeff
+SWE-Atlas-QnA,124,11,4,"Python(44), Go(44), C(26)",100.0%,100.0%,单轮多段(均 2.7 子问),harbor_structured_rubric_verifier
+CodeRepoQA (8-repo 5-lang pilot),6815,8,4,"Python(2815), Java(2000), TypeScript(1000)",0.0%,0.0%,多轮 92.5%,lexical_bleu_rouge_last_maintainer_reply

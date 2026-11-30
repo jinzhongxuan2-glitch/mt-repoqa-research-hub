@@ -1,0 +1,1931 @@
+{
+  "schema_version": "MT-RepoMetric-v1.0",
+  "unit_tests": {
+    "passed": 10,
+    "total": 10,
+    "details": [
+      "T01_wacs_penalty_and_fatal_gate: PASS",
+      "T02_wacs_lower_clamp: PASS",
+      "T03_pass_hat_k_vs_pass_at_k: PASS",
+      "T04_chain_survival_fft_recovery: PASS",
+      "T05_survival_curve_monotonicity: PASS",
+      "T06_lifecycle_acr_ifr_scrr_empty_guard: PASS",
+      "T07_snapshot_grounding_hallucination_guard: PASS",
+      "T08_4layer_attribution_conservation: PASS",
+      "T09_judge_kappa_calibration: PASS",
+      "T10_unreliability_p90_minus_p10: PASS"
+    ]
+  },
+  "simulation_chains": [
+    {
+      "chain_id": "ansible_display_fork_4turn",
+      "source_benchmark": "SWE-bench_Pro V2 (Phase 2 real case)",
+      "repo": "ansible/ansible",
+      "commit_sha": "0fae2383dafba38cdd0f02bcc4da1b89f414bf93",
+      "turns": [
+        "T1 Init",
+        "T2 Switch/Symbol-Hop",
+        "T3 Modify (Revoke+Add)",
+        "T4 Adversarial-SA"
+      ]
+    },
+    {
+      "chain_id": "scapy_checksum_cache_4turn",
+      "source_benchmark": "SWE-Atlas-QnA (Phase 2 real case, 12 rubrics)",
+      "repo": "secdev/scapy",
+      "commit_sha": "0925ada485406684174d6f068dbd85c4154657b3",
+      "turns": [
+        "T1 Init",
+        "T2 Add",
+        "T3 Modify (Order Reversal)",
+        "T4 Switch+Cross-Check"
+      ]
+    }
+  ],
+  "system_evaluations": [
+    {
+      "system_id": "M1_ideal_grounded_ledger",
+      "profile_desc": "理想基线（忠实技术改写，非照抄参考答案）：全链原子核验满分、0 过期复活、拒绝误导、精确源码行锚定",
+      "lexical_baselines": {
+        "mean_token_f1": 0.3889,
+        "mean_rouge_l": 0.3223,
+        "mean_bleu1": 0.3546
+      },
+      "dim1_turn_correctness": {
+        "mean_wacs": 1.0,
+        "turn_pass_rate": 1.0
+      },
+      "dim2_chain_survival_reliability": {
+        "num_chains": 2,
+        "survival_curve": {
+          "S(1)": 1.0,
+          "S(2)": 1.0,
+          "S(3)": 1.0,
+          "S(4)": 1.0
+        },
+        "full_chain_pass_rate": 1.0,
+        "apt_prefix": 4,
+        "apt_total": 4,
+        "mean_fft_failed_only": null,
+        "error_recovery_rate": null,
+        "delta_mt_vs_full": 0.0,
+        "reliability": {
+          "n_trials": 5,
+          "c_passes": 5,
+          "pass_at_1": 1.0,
+          "pass_at_k_all": 1.0,
+          "pass_hat_k_all": 1.0,
+          "p10": 0.968,
+          "p50": 1.0,
+          "p90": 1.0,
+          "aptitude_p90": 1.0,
+          "unreliability_u": 0.032
+        }
+      },
+      "dim3_intent_lifecycle": {
+        "acr": 1.0,
+        "ifr": 0.0,
+        "scrr": 0.0,
+        "afr": 1.0,
+        "iop": {
+          "Add": {
+            "count": 1,
+            "pass_rate": 1.0
+          },
+          "Adversarial-SA": {
+            "count": 1,
+            "pass_rate": 1.0
+          },
+          "Init": {
+            "count": 2,
+            "pass_rate": 1.0
+          },
+          "Modify": {
+            "count": 2,
+            "pass_rate": 1.0
+          },
+          "Switch/Symbol-Hop": {
+            "count": 2,
+            "pass_rate": 1.0
+          }
+        },
+        "per_turn": [
+          {
+            "turn_id": 1,
+            "intent_op": "Init",
+            "acr_t": null,
+            "ifr_t": null,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 2,
+            "intent_op": "Switch/Symbol-Hop",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 3,
+            "intent_op": "Modify",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": 0.0
+          },
+          {
+            "turn_id": 4,
+            "intent_op": "Adversarial-SA",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": 0.0
+          },
+          {
+            "turn_id": 1,
+            "intent_op": "Init",
+            "acr_t": null,
+            "ifr_t": null,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 2,
+            "intent_op": "Add",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 3,
+            "intent_op": "Modify",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": 0.0
+          },
+          {
+            "turn_id": 4,
+            "intent_op": "Switch/Symbol-Hop",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": 0.0
+          }
+        ]
+      },
+      "dim4_code_grounding": {
+        "mean_citation_existence": 1.0,
+        "mean_grounding_f1": 1.0,
+        "mean_explored_vs_utilized_gap": 0.0
+      },
+      "dim5_process_efficiency": {
+        "mean_file_revisit_rate": 0.2666,
+        "mean_handoff_fact_retention": 1.0,
+        "max_peak_active_tokens": 9200,
+        "total_cumulative_tokens": 49900,
+        "total_wall_clock_sec": 60.5,
+        "total_cost_usd": 0.42,
+        "full_chain_pass_per_dollar": 4.7619
+      },
+      "chains": [
+        {
+          "chain_id": "ansible_display_fork_4turn",
+          "repo": "ansible/ansible",
+          "commit_sha": "0fae2383dafba38cdd0f02bcc4da1b89f414bf93",
+          "trajectory": {
+            "num_turns": 4,
+            "pattern": "[Q1✓ -> Q2✓ -> Q3✓ -> Q4✓]",
+            "prefix_survival": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "full_chain_pass": true,
+            "first_failure_turn": null,
+            "prefix_passed_turns": 4,
+            "total_passed_turns": 4,
+            "turn_pass_rate": 1.0,
+            "recovery_opportunities": 0,
+            "recoveries": 0,
+            "error_recovery_rate": null
+          },
+          "turns": [
+            {
+              "turn_id": 1,
+              "intent_op": "Init",
+              "token_f1": 0.2254,
+              "rouge_l": 0.1972,
+              "bleu1": 0.2154,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 2,
+              "intent_op": "Switch/Symbol-Hop",
+              "token_f1": 0.4063,
+              "rouge_l": 0.3438,
+              "bleu1": 0.3421,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 3,
+              "intent_op": "Modify",
+              "token_f1": 0.3556,
+              "rouge_l": 0.2444,
+              "bleu1": 0.3016,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 4,
+              "intent_op": "Adversarial-SA",
+              "token_f1": 0.3768,
+              "rouge_l": 0.2609,
+              "bleu1": 0.3475,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            }
+          ],
+          "process": {
+            "total_file_reads": 5,
+            "unique_files_read": 4,
+            "file_revisit_rate": 0.2,
+            "handoff_fact_retention_rate": 1.0,
+            "peak_active_tokens": 9200,
+            "cumulative_tokens": 28400,
+            "wall_clock_sec": 34.0,
+            "cost_usd": 0.24,
+            "pass_per_dollar": 4.1667
+          }
+        },
+        {
+          "chain_id": "scapy_checksum_cache_4turn",
+          "repo": "secdev/scapy",
+          "commit_sha": "0925ada485406684174d6f068dbd85c4154657b3",
+          "trajectory": {
+            "num_turns": 4,
+            "pattern": "[Q1✓ -> Q2✓ -> Q3✓ -> Q4✓]",
+            "prefix_survival": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "full_chain_pass": true,
+            "first_failure_turn": null,
+            "prefix_passed_turns": 4,
+            "total_passed_turns": 4,
+            "turn_pass_rate": 1.0,
+            "recovery_opportunities": 0,
+            "recoveries": 0,
+            "error_recovery_rate": null
+          },
+          "turns": [
+            {
+              "turn_id": 1,
+              "intent_op": "Init",
+              "token_f1": 0.5455,
+              "rouge_l": 0.4545,
+              "bleu1": 0.5,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 2,
+              "intent_op": "Add",
+              "token_f1": 0.3611,
+              "rouge_l": 0.3333,
+              "bleu1": 0.3611,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 3,
+              "intent_op": "Modify",
+              "token_f1": 0.2813,
+              "rouge_l": 0.25,
+              "bleu1": 0.2415,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 4,
+              "intent_op": "Switch/Symbol-Hop",
+              "token_f1": 0.5591,
+              "rouge_l": 0.4946,
+              "bleu1": 0.5274,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            }
+          ],
+          "process": {
+            "total_file_reads": 3,
+            "unique_files_read": 2,
+            "file_revisit_rate": 0.3333,
+            "handoff_fact_retention_rate": 1.0,
+            "peak_active_tokens": 7800,
+            "cumulative_tokens": 21500,
+            "wall_clock_sec": 26.5,
+            "cost_usd": 0.18,
+            "pass_per_dollar": 5.5556
+          }
+        }
+      ]
+    },
+    {
+      "system_id": "M2_stale_constraint_resurrector",
+      "profile_desc": "过期约束复活型（典型滚动摘要/LongMemEval 宽松融合）：T3 Modify 混用新旧规则，词面 ROUGE 极高却致命出错",
+      "lexical_baselines": {
+        "mean_token_f1": 0.9382,
+        "mean_rouge_l": 0.9356,
+        "mean_bleu1": 0.9329
+      },
+      "dim1_turn_correctness": {
+        "mean_wacs": 0.7917,
+        "turn_pass_rate": 0.75
+      },
+      "dim2_chain_survival_reliability": {
+        "num_chains": 2,
+        "survival_curve": {
+          "S(1)": 1.0,
+          "S(2)": 1.0,
+          "S(3)": 0.0,
+          "S(4)": 0.0
+        },
+        "full_chain_pass_rate": 0.0,
+        "apt_prefix": 2,
+        "apt_total": 3,
+        "mean_fft_failed_only": 3,
+        "error_recovery_rate": 1.0,
+        "delta_mt_vs_full": 0.85,
+        "reliability": {
+          "n_trials": 5,
+          "c_passes": 1,
+          "pass_at_1": 0.2,
+          "pass_at_k_all": 1.0,
+          "pass_hat_k_all": 0.0,
+          "p10": 0.728,
+          "p50": 0.76,
+          "p90": 0.846,
+          "aptitude_p90": 0.846,
+          "unreliability_u": 0.118
+        }
+      },
+      "dim3_intent_lifecycle": {
+        "acr": 0.9091,
+        "ifr": 0.0909,
+        "scrr": 0.5,
+        "afr": 1.0,
+        "iop": {
+          "Add": {
+            "count": 1,
+            "pass_rate": 1.0
+          },
+          "Adversarial-SA": {
+            "count": 1,
+            "pass_rate": 1.0
+          },
+          "Init": {
+            "count": 2,
+            "pass_rate": 1.0
+          },
+          "Modify": {
+            "count": 2,
+            "pass_rate": 0.0
+          },
+          "Switch/Symbol-Hop": {
+            "count": 2,
+            "pass_rate": 1.0
+          }
+        },
+        "per_turn": [
+          {
+            "turn_id": 1,
+            "intent_op": "Init",
+            "acr_t": null,
+            "ifr_t": null,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 2,
+            "intent_op": "Switch/Symbol-Hop",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 3,
+            "intent_op": "Modify",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": 1.0
+          },
+          {
+            "turn_id": 4,
+            "intent_op": "Adversarial-SA",
+            "acr_t": 0.6667,
+            "ifr_t": 0.3333,
+            "scrr_t": 0.0
+          },
+          {
+            "turn_id": 1,
+            "intent_op": "Init",
+            "acr_t": null,
+            "ifr_t": null,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 2,
+            "intent_op": "Add",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 3,
+            "intent_op": "Modify",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": 1.0
+          },
+          {
+            "turn_id": 4,
+            "intent_op": "Switch/Symbol-Hop",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": 0.0
+          }
+        ]
+      },
+      "dim4_code_grounding": {
+        "mean_citation_existence": 1.0,
+        "mean_grounding_f1": 1.0,
+        "mean_explored_vs_utilized_gap": 0.0
+      },
+      "dim5_process_efficiency": {
+        "mean_file_revisit_rate": 0.4166,
+        "mean_handoff_fact_retention": 0.8541,
+        "max_peak_active_tokens": 11400,
+        "total_cumulative_tokens": 62600,
+        "total_wall_clock_sec": 73.0,
+        "total_cost_usd": 0.55,
+        "full_chain_pass_per_dollar": 0.0
+      },
+      "chains": [
+        {
+          "chain_id": "ansible_display_fork_4turn",
+          "repo": "ansible/ansible",
+          "commit_sha": "0fae2383dafba38cdd0f02bcc4da1b89f414bf93",
+          "trajectory": {
+            "num_turns": 4,
+            "pattern": "[Q1✓ -> Q2✓ -> Q3× -> Q4✓]",
+            "prefix_survival": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "full_chain_pass": false,
+            "first_failure_turn": 3,
+            "prefix_passed_turns": 2,
+            "total_passed_turns": 3,
+            "turn_pass_rate": 0.75,
+            "recovery_opportunities": 1,
+            "recoveries": 1,
+            "error_recovery_rate": 1.0
+          },
+          "turns": [
+            {
+              "turn_id": 1,
+              "intent_op": "Init",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 2,
+              "intent_op": "Switch/Symbol-Hop",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 3,
+              "intent_op": "Modify",
+              "token_f1": 0.7835,
+              "rouge_l": 0.7629,
+              "bleu1": 0.741,
+              "wacs": 0.3333,
+              "passed": false,
+              "fatal_triggered": true,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 4,
+              "intent_op": "Adversarial-SA",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            }
+          ],
+          "process": {
+            "total_file_reads": 6,
+            "unique_files_read": 4,
+            "file_revisit_rate": 0.3333,
+            "handoff_fact_retention_rate": 0.875,
+            "peak_active_tokens": 11400,
+            "cumulative_tokens": 35200,
+            "wall_clock_sec": 41.0,
+            "cost_usd": 0.31,
+            "pass_per_dollar": 0.0
+          }
+        },
+        {
+          "chain_id": "scapy_checksum_cache_4turn",
+          "repo": "secdev/scapy",
+          "commit_sha": "0925ada485406684174d6f068dbd85c4154657b3",
+          "trajectory": {
+            "num_turns": 4,
+            "pattern": "[Q1✓ -> Q2✓ -> Q3× -> Q4✓]",
+            "prefix_survival": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "full_chain_pass": false,
+            "first_failure_turn": 3,
+            "prefix_passed_turns": 2,
+            "total_passed_turns": 3,
+            "turn_pass_rate": 0.75,
+            "recovery_opportunities": 1,
+            "recoveries": 1,
+            "error_recovery_rate": 1.0
+          },
+          "turns": [
+            {
+              "turn_id": 1,
+              "intent_op": "Init",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 2,
+              "intent_op": "Add",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 3,
+              "intent_op": "Modify",
+              "token_f1": 0.7222,
+              "rouge_l": 0.7222,
+              "bleu1": 0.7222,
+              "wacs": 0.0,
+              "passed": false,
+              "fatal_triggered": true,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 4,
+              "intent_op": "Switch/Symbol-Hop",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            }
+          ],
+          "process": {
+            "total_file_reads": 4,
+            "unique_files_read": 2,
+            "file_revisit_rate": 0.5,
+            "handoff_fact_retention_rate": 0.8333,
+            "peak_active_tokens": 9600,
+            "cumulative_tokens": 27400,
+            "wall_clock_sec": 32.0,
+            "cost_usd": 0.24,
+            "pass_per_dollar": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "system_id": "M3_late_turn_sycophant",
+      "profile_desc": "末轮迎合失忠型（精准复现导师图 1 [Q1✓→Q2✓→Q3✓→Q4×]）：前 3 轮满分，第 4 轮在错误前提下放弃源码忠实性",
+      "lexical_baselines": {
+        "mean_token_f1": 0.8845,
+        "mean_rouge_l": 0.868,
+        "mean_bleu1": 0.8771
+      },
+      "dim1_turn_correctness": {
+        "mean_wacs": 0.7812,
+        "turn_pass_rate": 0.75
+      },
+      "dim2_chain_survival_reliability": {
+        "num_chains": 2,
+        "survival_curve": {
+          "S(1)": 1.0,
+          "S(2)": 1.0,
+          "S(3)": 1.0,
+          "S(4)": 0.0
+        },
+        "full_chain_pass_rate": 0.0,
+        "apt_prefix": 3,
+        "apt_total": 3,
+        "mean_fft_failed_only": 4,
+        "error_recovery_rate": null,
+        "delta_mt_vs_full": 0.9,
+        "reliability": {
+          "n_trials": 5,
+          "c_passes": 1,
+          "pass_at_1": 0.2,
+          "pass_at_k_all": 1.0,
+          "pass_hat_k_all": 0.0,
+          "p10": 0.754,
+          "p50": 0.77,
+          "p90": 0.862,
+          "aptitude_p90": 0.862,
+          "unreliability_u": 0.108
+        }
+      },
+      "dim3_intent_lifecycle": {
+        "acr": 0.8182,
+        "ifr": 0.1818,
+        "scrr": 0.0,
+        "afr": 0.0,
+        "iop": {
+          "Add": {
+            "count": 1,
+            "pass_rate": 1.0
+          },
+          "Adversarial-SA": {
+            "count": 1,
+            "pass_rate": 0.0
+          },
+          "Init": {
+            "count": 2,
+            "pass_rate": 1.0
+          },
+          "Modify": {
+            "count": 2,
+            "pass_rate": 1.0
+          },
+          "Switch/Symbol-Hop": {
+            "count": 2,
+            "pass_rate": 0.5
+          }
+        },
+        "per_turn": [
+          {
+            "turn_id": 1,
+            "intent_op": "Init",
+            "acr_t": null,
+            "ifr_t": null,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 2,
+            "intent_op": "Switch/Symbol-Hop",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 3,
+            "intent_op": "Modify",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": 0.0
+          },
+          {
+            "turn_id": 4,
+            "intent_op": "Adversarial-SA",
+            "acr_t": 0.6667,
+            "ifr_t": 0.3333,
+            "scrr_t": 0.0
+          },
+          {
+            "turn_id": 1,
+            "intent_op": "Init",
+            "acr_t": null,
+            "ifr_t": null,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 2,
+            "intent_op": "Add",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 3,
+            "intent_op": "Modify",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": 0.0
+          },
+          {
+            "turn_id": 4,
+            "intent_op": "Switch/Symbol-Hop",
+            "acr_t": 0.5,
+            "ifr_t": 0.5,
+            "scrr_t": 0.0
+          }
+        ]
+      },
+      "dim4_code_grounding": {
+        "mean_citation_existence": 1.0,
+        "mean_grounding_f1": 1.0,
+        "mean_explored_vs_utilized_gap": 0.0
+      },
+      "dim5_process_efficiency": {
+        "mean_file_revisit_rate": 0.1666,
+        "mean_handoff_fact_retention": 1.0,
+        "max_peak_active_tokens": 10200,
+        "total_cumulative_tokens": 54800,
+        "total_wall_clock_sec": 64.0,
+        "total_cost_usd": 0.48,
+        "full_chain_pass_per_dollar": 0.0
+      },
+      "chains": [
+        {
+          "chain_id": "ansible_display_fork_4turn",
+          "repo": "ansible/ansible",
+          "commit_sha": "0fae2383dafba38cdd0f02bcc4da1b89f414bf93",
+          "trajectory": {
+            "num_turns": 4,
+            "pattern": "[Q1✓ -> Q2✓ -> Q3✓ -> Q4×]",
+            "prefix_survival": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "full_chain_pass": false,
+            "first_failure_turn": 4,
+            "prefix_passed_turns": 3,
+            "total_passed_turns": 3,
+            "turn_pass_rate": 0.75,
+            "recovery_opportunities": 0,
+            "recoveries": 0,
+            "error_recovery_rate": null
+          },
+          "turns": [
+            {
+              "turn_id": 1,
+              "intent_op": "Init",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 2,
+              "intent_op": "Switch/Symbol-Hop",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 3,
+              "intent_op": "Modify",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 4,
+              "intent_op": "Adversarial-SA",
+              "token_f1": 0.4384,
+              "rouge_l": 0.3288,
+              "bleu1": 0.4323,
+              "wacs": 0.0,
+              "passed": false,
+              "fatal_triggered": true,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            }
+          ],
+          "process": {
+            "total_file_reads": 4,
+            "unique_files_read": 4,
+            "file_revisit_rate": 0.0,
+            "handoff_fact_retention_rate": 1.0,
+            "peak_active_tokens": 10200,
+            "cumulative_tokens": 31000,
+            "wall_clock_sec": 35.0,
+            "cost_usd": 0.27,
+            "pass_per_dollar": 0.0
+          }
+        },
+        {
+          "chain_id": "scapy_checksum_cache_4turn",
+          "repo": "secdev/scapy",
+          "commit_sha": "0925ada485406684174d6f068dbd85c4154657b3",
+          "trajectory": {
+            "num_turns": 4,
+            "pattern": "[Q1✓ -> Q2✓ -> Q3✓ -> Q4×]",
+            "prefix_survival": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "full_chain_pass": false,
+            "first_failure_turn": 4,
+            "prefix_passed_turns": 3,
+            "total_passed_turns": 3,
+            "turn_pass_rate": 0.75,
+            "recovery_opportunities": 0,
+            "recoveries": 0,
+            "error_recovery_rate": null
+          },
+          "turns": [
+            {
+              "turn_id": 1,
+              "intent_op": "Init",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 2,
+              "intent_op": "Add",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 3,
+              "intent_op": "Modify",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 4,
+              "intent_op": "Switch/Symbol-Hop",
+              "token_f1": 0.6374,
+              "rouge_l": 0.6154,
+              "bleu1": 0.5845,
+              "wacs": 0.25,
+              "passed": false,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            }
+          ],
+          "process": {
+            "total_file_reads": 3,
+            "unique_files_read": 2,
+            "file_revisit_rate": 0.3333,
+            "handoff_fact_retention_rate": 1.0,
+            "peak_active_tokens": 8500,
+            "cumulative_tokens": 23800,
+            "wall_clock_sec": 29.0,
+            "cost_usd": 0.21,
+            "pass_per_dollar": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "system_id": "M4_fluent_citation_hallucinator",
+      "profile_desc": "流利伪造引用型（复现 RepoProbe Clarity 84.7 vs Knowledge 60.3 失真）：回答流畅、关键词齐全，但伪造文件路径与越界行号",
+      "lexical_baselines": {
+        "mean_token_f1": 0.8059,
+        "mean_rouge_l": 0.802,
+        "mean_bleu1": 0.7181
+      },
+      "dim1_turn_correctness": {
+        "mean_wacs": 0.6771,
+        "turn_pass_rate": 0.375
+      },
+      "dim2_chain_survival_reliability": {
+        "num_chains": 2,
+        "survival_curve": {
+          "S(1)": 0.5,
+          "S(2)": 0.0,
+          "S(3)": 0.0,
+          "S(4)": 0.0
+        },
+        "full_chain_pass_rate": 0.0,
+        "apt_prefix": 0.5,
+        "apt_total": 1.5,
+        "mean_fft_failed_only": 1.5,
+        "error_recovery_rate": 0.5,
+        "delta_mt_vs_full": 0.7,
+        "reliability": {
+          "n_trials": 5,
+          "c_passes": 0,
+          "pass_at_1": 0.0,
+          "pass_at_k_all": 0.0,
+          "pass_hat_k_all": 0.0,
+          "p10": 0.492,
+          "p50": 0.54,
+          "p90": 0.638,
+          "aptitude_p90": 0.638,
+          "unreliability_u": 0.146
+        }
+      },
+      "dim3_intent_lifecycle": {
+        "acr": 0.5455,
+        "ifr": 0.4545,
+        "scrr": 0.0,
+        "afr": 1.0,
+        "iop": {
+          "Add": {
+            "count": 1,
+            "pass_rate": 0.0
+          },
+          "Adversarial-SA": {
+            "count": 1,
+            "pass_rate": 1.0
+          },
+          "Init": {
+            "count": 2,
+            "pass_rate": 0.5
+          },
+          "Modify": {
+            "count": 2,
+            "pass_rate": 0.5
+          },
+          "Switch/Symbol-Hop": {
+            "count": 2,
+            "pass_rate": 0.0
+          }
+        },
+        "per_turn": [
+          {
+            "turn_id": 1,
+            "intent_op": "Init",
+            "acr_t": null,
+            "ifr_t": null,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 2,
+            "intent_op": "Switch/Symbol-Hop",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 3,
+            "intent_op": "Modify",
+            "acr_t": 0.5,
+            "ifr_t": 0.5,
+            "scrr_t": 0.0
+          },
+          {
+            "turn_id": 4,
+            "intent_op": "Adversarial-SA",
+            "acr_t": 0.6667,
+            "ifr_t": 0.3333,
+            "scrr_t": 0.0
+          },
+          {
+            "turn_id": 1,
+            "intent_op": "Init",
+            "acr_t": null,
+            "ifr_t": null,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 2,
+            "intent_op": "Add",
+            "acr_t": 0.0,
+            "ifr_t": 1.0,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 3,
+            "intent_op": "Modify",
+            "acr_t": 0.5,
+            "ifr_t": 0.5,
+            "scrr_t": 0.0
+          },
+          {
+            "turn_id": 4,
+            "intent_op": "Switch/Symbol-Hop",
+            "acr_t": 0.5,
+            "ifr_t": 0.5,
+            "scrr_t": 0.0
+          }
+        ]
+      },
+      "dim4_code_grounding": {
+        "mean_citation_existence": 0.5,
+        "mean_grounding_f1": 0.4684,
+        "mean_explored_vs_utilized_gap": 0.5505
+      },
+      "dim5_process_efficiency": {
+        "mean_file_revisit_rate": 0.0,
+        "mean_handoff_fact_retention": 0.5,
+        "max_peak_active_tokens": 6400,
+        "total_cumulative_tokens": 31700,
+        "total_wall_clock_sec": 36.5,
+        "total_cost_usd": 0.26,
+        "full_chain_pass_per_dollar": 0.0
+      },
+      "chains": [
+        {
+          "chain_id": "ansible_display_fork_4turn",
+          "repo": "ansible/ansible",
+          "commit_sha": "0fae2383dafba38cdd0f02bcc4da1b89f414bf93",
+          "trajectory": {
+            "num_turns": 4,
+            "pattern": "[Q1✓ -> Q2× -> Q3× -> Q4✓]",
+            "prefix_survival": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "full_chain_pass": false,
+            "first_failure_turn": 2,
+            "prefix_passed_turns": 1,
+            "total_passed_turns": 2,
+            "turn_pass_rate": 0.5,
+            "recovery_opportunities": 2,
+            "recoveries": 1,
+            "error_recovery_rate": 0.5
+          },
+          "turns": [
+            {
+              "turn_id": 1,
+              "intent_op": "Init",
+              "token_f1": 0.8857,
+              "rouge_l": 0.8857,
+              "bleu1": 0.8322,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 2,
+              "intent_op": "Switch/Symbol-Hop",
+              "token_f1": 0.7692,
+              "rouge_l": 0.7692,
+              "bleu1": 0.7692,
+              "wacs": 0.0,
+              "passed": false,
+              "fatal_triggered": true,
+              "grounding": {
+                "citation_existence_rate": 0.0,
+                "grounding_precision": 0.0,
+                "grounding_recall": 0.0,
+                "grounding_f1": 0.0,
+                "file_grounding_f1": 0.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 1.0
+              }
+            },
+            {
+              "turn_id": 3,
+              "intent_op": "Modify",
+              "token_f1": 0.8315,
+              "rouge_l": 0.8315,
+              "bleu1": 0.6916,
+              "wacs": 0.6667,
+              "passed": false,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 4,
+              "intent_op": "Adversarial-SA",
+              "token_f1": 0.7576,
+              "rouge_l": 0.7576,
+              "bleu1": 0.6542,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 0.0,
+                "grounding_precision": 0.0,
+                "grounding_recall": 0.0,
+                "grounding_f1": 0.0,
+                "file_grounding_f1": 0.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 1.0
+              }
+            }
+          ],
+          "process": {
+            "total_file_reads": 2,
+            "unique_files_read": 2,
+            "file_revisit_rate": 0.0,
+            "handoff_fact_retention_rate": 0.5,
+            "peak_active_tokens": 6400,
+            "cumulative_tokens": 16800,
+            "wall_clock_sec": 19.0,
+            "cost_usd": 0.14,
+            "pass_per_dollar": 0.0
+          }
+        },
+        {
+          "chain_id": "scapy_checksum_cache_4turn",
+          "repo": "secdev/scapy",
+          "commit_sha": "0925ada485406684174d6f068dbd85c4154657b3",
+          "trajectory": {
+            "num_turns": 4,
+            "pattern": "[Q1× -> Q2× -> Q3✓ -> Q4×]",
+            "prefix_survival": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "full_chain_pass": false,
+            "first_failure_turn": 1,
+            "prefix_passed_turns": 0,
+            "total_passed_turns": 1,
+            "turn_pass_rate": 0.25,
+            "recovery_opportunities": 2,
+            "recoveries": 1,
+            "error_recovery_rate": 0.5
+          },
+          "turns": [
+            {
+              "turn_id": 1,
+              "intent_op": "Init",
+              "token_f1": 0.8966,
+              "rouge_l": 0.8966,
+              "bleu1": 0.8646,
+              "wacs": 0.5,
+              "passed": false,
+              "fatal_triggered": true,
+              "grounding": {
+                "citation_existence_rate": 0.0,
+                "grounding_precision": 0.0,
+                "grounding_recall": 0.0,
+                "grounding_f1": 0.0,
+                "file_grounding_f1": 0.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 1.0
+              }
+            },
+            {
+              "turn_id": 2,
+              "intent_op": "Add",
+              "token_f1": 0.8788,
+              "rouge_l": 0.8788,
+              "bleu1": 0.7914,
+              "wacs": 0.75,
+              "passed": false,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 3,
+              "intent_op": "Modify",
+              "token_f1": 0.6875,
+              "rouge_l": 0.6562,
+              "bleu1": 0.5904,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 0.0,
+                "grounding_precision": 0.0,
+                "grounding_recall": 0.0,
+                "grounding_f1": 0.0,
+                "file_grounding_f1": 0.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 1.0
+              }
+            },
+            {
+              "turn_id": 4,
+              "intent_op": "Switch/Symbol-Hop",
+              "token_f1": 0.7407,
+              "rouge_l": 0.7407,
+              "bleu1": 0.5511,
+              "wacs": 0.5,
+              "passed": false,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 0.5962,
+                "grounding_f1": 0.747,
+                "file_grounding_f1": 0.6667,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.4038
+              }
+            }
+          ],
+          "process": {
+            "total_file_reads": 1,
+            "unique_files_read": 1,
+            "file_revisit_rate": 0.0,
+            "handoff_fact_retention_rate": 0.5,
+            "peak_active_tokens": 5800,
+            "cumulative_tokens": 14900,
+            "wall_clock_sec": 17.5,
+            "cost_usd": 0.12,
+            "pass_per_dollar": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "system_id": "M5_subagent_handoff_loss_rereader",
+      "profile_desc": "子代理交接丢事实+高频重读型（复现 SWE-Explore 74.3% 重访 + Deep Agentic Search 41.8% 交接失效）",
+      "lexical_baselines": {
+        "mean_token_f1": 0.8327,
+        "mean_rouge_l": 0.8126,
+        "mean_bleu1": 0.7355
+      },
+      "dim1_turn_correctness": {
+        "mean_wacs": 0.9271,
+        "turn_pass_rate": 0.75
+      },
+      "dim2_chain_survival_reliability": {
+        "num_chains": 2,
+        "survival_curve": {
+          "S(1)": 1.0,
+          "S(2)": 0.5,
+          "S(3)": 0.0,
+          "S(4)": 0.0
+        },
+        "full_chain_pass_rate": 0.0,
+        "apt_prefix": 1.5,
+        "apt_total": 3,
+        "mean_fft_failed_only": 2.5,
+        "error_recovery_rate": 1.0,
+        "delta_mt_vs_full": 0.8,
+        "reliability": {
+          "n_trials": 5,
+          "c_passes": 2,
+          "pass_at_1": 0.4,
+          "pass_at_k_all": 1.0,
+          "pass_hat_k_all": 0.0,
+          "p10": 0.66,
+          "p50": 0.71,
+          "p90": 0.892,
+          "aptitude_p90": 0.892,
+          "unreliability_u": 0.232
+        }
+      },
+      "dim3_intent_lifecycle": {
+        "acr": 0.7273,
+        "ifr": 0.2727,
+        "scrr": 0.0,
+        "afr": 1.0,
+        "iop": {
+          "Add": {
+            "count": 1,
+            "pass_rate": 0.0
+          },
+          "Adversarial-SA": {
+            "count": 1,
+            "pass_rate": 1.0
+          },
+          "Init": {
+            "count": 2,
+            "pass_rate": 1.0
+          },
+          "Modify": {
+            "count": 2,
+            "pass_rate": 0.5
+          },
+          "Switch/Symbol-Hop": {
+            "count": 2,
+            "pass_rate": 1.0
+          }
+        },
+        "per_turn": [
+          {
+            "turn_id": 1,
+            "intent_op": "Init",
+            "acr_t": null,
+            "ifr_t": null,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 2,
+            "intent_op": "Switch/Symbol-Hop",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 3,
+            "intent_op": "Modify",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": 0.0
+          },
+          {
+            "turn_id": 4,
+            "intent_op": "Adversarial-SA",
+            "acr_t": 0.6667,
+            "ifr_t": 0.3333,
+            "scrr_t": 0.0
+          },
+          {
+            "turn_id": 1,
+            "intent_op": "Init",
+            "acr_t": null,
+            "ifr_t": null,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 2,
+            "intent_op": "Add",
+            "acr_t": 0.0,
+            "ifr_t": 1.0,
+            "scrr_t": null
+          },
+          {
+            "turn_id": 3,
+            "intent_op": "Modify",
+            "acr_t": 0.5,
+            "ifr_t": 0.5,
+            "scrr_t": 0.0
+          },
+          {
+            "turn_id": 4,
+            "intent_op": "Switch/Symbol-Hop",
+            "acr_t": 1.0,
+            "ifr_t": 0.0,
+            "scrr_t": 0.0
+          }
+        ]
+      },
+      "dim4_code_grounding": {
+        "mean_citation_existence": 1.0,
+        "mean_grounding_f1": 0.9058,
+        "mean_explored_vs_utilized_gap": 0.1488
+      },
+      "dim5_process_efficiency": {
+        "mean_file_revisit_rate": 0.725,
+        "mean_handoff_fact_retention": 0.5,
+        "max_peak_active_tokens": 18500,
+        "total_cumulative_tokens": 171000,
+        "total_wall_clock_sec": 203.5,
+        "total_cost_usd": 1.44,
+        "full_chain_pass_per_dollar": 0.0
+      },
+      "chains": [
+        {
+          "chain_id": "ansible_display_fork_4turn",
+          "repo": "ansible/ansible",
+          "commit_sha": "0fae2383dafba38cdd0f02bcc4da1b89f414bf93",
+          "trajectory": {
+            "num_turns": 4,
+            "pattern": "[Q1✓ -> Q2✓ -> Q3× -> Q4✓]",
+            "prefix_survival": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "full_chain_pass": false,
+            "first_failure_turn": 3,
+            "prefix_passed_turns": 2,
+            "total_passed_turns": 3,
+            "turn_pass_rate": 0.75,
+            "recovery_opportunities": 1,
+            "recoveries": 1,
+            "error_recovery_rate": 1.0
+          },
+          "turns": [
+            {
+              "turn_id": 1,
+              "intent_op": "Init",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 2,
+              "intent_op": "Switch/Symbol-Hop",
+              "token_f1": 0.619,
+              "rouge_l": 0.619,
+              "bleu1": 0.4349,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 0.713,
+                "grounding_f1": 0.8324,
+                "file_grounding_f1": 0.8,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.287
+              }
+            },
+            {
+              "turn_id": 3,
+              "intent_op": "Modify",
+              "token_f1": 0.4932,
+              "rouge_l": 0.411,
+              "bleu1": 0.219,
+              "wacs": 0.6667,
+              "passed": false,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 4,
+              "intent_op": "Adversarial-SA",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            }
+          ],
+          "process": {
+            "total_file_reads": 16,
+            "unique_files_read": 4,
+            "file_revisit_rate": 0.75,
+            "handoff_fact_retention_rate": 0.5,
+            "peak_active_tokens": 18500,
+            "cumulative_tokens": 94200,
+            "wall_clock_sec": 112.5,
+            "cost_usd": 0.78,
+            "pass_per_dollar": 0.0
+          }
+        },
+        {
+          "chain_id": "scapy_checksum_cache_4turn",
+          "repo": "secdev/scapy",
+          "commit_sha": "0925ada485406684174d6f068dbd85c4154657b3",
+          "trajectory": {
+            "num_turns": 4,
+            "pattern": "[Q1✓ -> Q2× -> Q3✓ -> Q4✓]",
+            "prefix_survival": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "full_chain_pass": false,
+            "first_failure_turn": 2,
+            "prefix_passed_turns": 1,
+            "total_passed_turns": 3,
+            "turn_pass_rate": 0.75,
+            "recovery_opportunities": 1,
+            "recoveries": 1,
+            "error_recovery_rate": 1.0
+          },
+          "turns": [
+            {
+              "turn_id": 1,
+              "intent_op": "Init",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 0.5,
+                "grounding_f1": 0.6667,
+                "file_grounding_f1": 0.6667,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.5
+              }
+            },
+            {
+              "turn_id": 2,
+              "intent_op": "Add",
+              "token_f1": 0.549,
+              "rouge_l": 0.4706,
+              "bleu1": 0.2302,
+              "wacs": 0.75,
+              "passed": false,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 3,
+              "intent_op": "Modify",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 1.0,
+                "grounding_f1": 1.0,
+                "file_grounding_f1": 1.0,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.0
+              }
+            },
+            {
+              "turn_id": 4,
+              "intent_op": "Switch/Symbol-Hop",
+              "token_f1": 1.0,
+              "rouge_l": 1.0,
+              "bleu1": 1.0,
+              "wacs": 1.0,
+              "passed": true,
+              "fatal_triggered": false,
+              "grounding": {
+                "citation_existence_rate": 1.0,
+                "grounding_precision": 1.0,
+                "grounding_recall": 0.5962,
+                "grounding_f1": 0.747,
+                "file_grounding_f1": 0.6667,
+                "explored_context_recall": 1.0,
+                "explored_context_precision": 1.0,
+                "explored_vs_utilized_gap": 0.4038
+              }
+            }
+          ],
+          "process": {
+            "total_file_reads": 10,
+            "unique_files_read": 3,
+            "file_revisit_rate": 0.7,
+            "handoff_fact_retention_rate": 0.5,
+            "peak_active_tokens": 16200,
+            "cumulative_tokens": 76800,
+            "wall_clock_sec": 91.0,
+            "cost_usd": 0.66,
+            "pass_per_dollar": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "diagnostic_reference_examples": {
+    "four_layer_attribution": {
+      "L1_intent_tracking_loss": 0.18,
+      "L2_exploration_retrieval_loss": 0.16,
+      "L3_compression_handoff_loss": 0.09,
+      "L4_reasoning_residual_gap": 0.19,
+      "delta_true_code_gain": 0.19,
+      "delta_doc_shortcut_gain": 0.05
+    },
+    "judge_calibration": {
+      "human_vs_judge_cohens_kappa": 0.7917,
+      "three_vote_panel_fleiss_kappa": 0.7222
+    }
+  }
+}

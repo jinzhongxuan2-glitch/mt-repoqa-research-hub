@@ -1,0 +1,111 @@
+{
+  "hub_remote": "gdrive:RepoQA_Research_Hub",
+  "staging_dir": "E:\\tmp\\repoqa_stage",
+  "github_repos": [
+    {
+      "id": "RepoProbe",
+      "repo": "Tencent-Hunyuan/RepoProbe",
+      "url": "https://github.com/Tencent-Hunyuan/RepoProbe.git",
+      "tier": 1,
+      "role": "ASE 2026 | 500 open-ended GitHub Discussions Q&A + 10-pt atomic checklists | 50 repos (2024-2025) | 15 langs"
+    },
+    {
+      "id": "SWE-QA-Bench",
+      "repo": "peng-weihan/SWE-QA-Bench",
+      "url": "https://github.com/peng-weihan/SWE-QA-Bench.git",
+      "tier": 1,
+      "role": "ACL 2026 Findings | 720+ multi-hop repo Q&A + full Benchmark construction/ pipeline | 15 Python repos"
+    },
+    {
+      "id": "StackRepoQA",
+      "repo": "code-world-no-blanket/StackRepoQA",
+      "url": "https://github.com/code-world-no-blanket/StackRepoQA.git",
+      "tier": 1,
+      "role": "FSE 2026 | 1,318 Stack Overflow Q&A mapped to 134 Java repos | cutoff-aware memorization analysis"
+    },
+    {
+      "id": "CodeRepoQA",
+      "repo": "kinesiatricssxilm14/CodeRepoQA",
+      "url": "https://github.com/kinesiatricssxilm14/CodeRepoQA.git",
+      "tier": 1,
+      "role": "SIGIR 2025 | 585,687 multi-turn GitHub Issue dialogues (30 repos, 5 langs, Drive folder 19-7gqlcYuwbbHAqYyzMMov7tuTTwHfcY)"
+    },
+    {
+      "id": "SWE-Explore-Bench",
+      "repo": "Qiushao-E/SWE-Explore-Bench",
+      "url": "https://github.com/Qiushao-E/SWE-Explore-Bench.git",
+      "tier": 2,
+      "role": "2026 | 848 instances / 203 repos / 10 langs | trajectory-grounded line-level GT + Archive tarball fetcher"
+    },
+    {
+      "id": "SWE-Atlas",
+      "repo": "scaleapi/SWE-Atlas",
+      "url": "https://github.com/scaleapi/SWE-Atlas.git",
+      "tier": 2,
+      "role": "2026 | 124 expert Codebase Q&A + rubrics (Harbor format, AgentRadio benchmark)"
+    },
+    {
+      "id": "FeatureBench",
+      "repo": "LiberCoders/FeatureBench",
+      "url": "https://github.com/LiberCoders/FeatureBench.git",
+      "tier": 2,
+      "role": "ICLR 2026 | 200 complex feature dev tasks via test dependency graph tracing"
+    },
+    {
+      "id": "DeepSWE",
+      "repo": "datacurve-ai/deep-swe",
+      "url": "https://github.com/datacurve-ai/deep-swe.git",
+      "tier": 2,
+      "role": "2026 | 113 original never-merged long-horizon tasks + PROVENANCE.md + black-box verifiers"
+    }
+  ],
+  "hf_datasets": [
+    {
+      "id": "SWE-QA-Benchmark",
+      "repo_id": "swe-qa/SWE-QA-Benchmark",
+      "files": null,
+      "approx_mb": 2,
+      "note": "All per-repo JSONLs + default.jsonl"
+    },
+    {
+      "id": "SWE-Explore-Bench",
+      "repo_id": "SWE-Explore-Bench/SWE-Explore-Bench",
+      "files": null,
+      "approx_mb": 4,
+      "note": "848 instances bench.final.public.jsonl"
+    },
+    {
+      "id": "LoLBench",
+      "repo_id": "lolbench26/LoLBench",
+      "files": ["README.md"],
+      "load_parquet_api": true,
+      "approx_mb": 9,
+      "note": "100 long-horizon enhancement proposal tasks (8 langs, 29 systems)"
+    },
+    {
+      "id": "FeatureBench",
+      "repo_id": "LiberCoders/FeatureBench",
+      "files": ["README.md", "data/fast-00000-of-00001.parquet", "data/lite-00000-of-00001.parquet", "data/full-00000-of-00001.parquet"],
+      "approx_mb": 10,
+      "note": "330 rows across fast/lite/full"
+    },
+    {
+      "id": "SWE-bench_Pro",
+      "repo_id": "ScaleAI/SWE-bench_Pro",
+      "files": ["README.md", "eval.yaml", "data/default/test-00000-of-00001.parquet", "data/hard/test-00000-of-00001.parquet", "data/v1/test-00000-of-00001.parquet"],
+      "approx_mb": 16,
+      "note": "1,424 rows across default/hard/v1"
+    }
+  ],
+  "coderepoqa_drive_folder_id": "19-7gqlcYuwbbHAqYyzMMov7tuTTwHfcY",
+  "coderepoqa_pilot_zips": [
+    "py-tree-sitter.zip",
+    "PyMySQL.zip",
+    "rich.zip",
+    "fastapi.zip",
+    "guava.zip",
+    "dubbo.zip",
+    "nest.zip",
+    "vue.zip"
+  ]
+}

@@ -1,0 +1,2162 @@
+{
+  "code_benchmarks": {
+    "RepoProbe": {
+      "total": 500,
+      "bot_generated_gold_answer_count": 11,
+      "samples": [
+        {
+          "sample_id": "repoprobe::opencloud-10",
+          "repo": "opencloud-eu/opencloud",
+          "language": "Go",
+          "event_date": "2025-01-10",
+          "commit_sha": "941aa689d2c2ebb53832b3b2f02beebeda1b26d9",
+          "l2_category": "Project Architecture",
+          "query": "[Solved] Does opencloud support ARM?\n\nI want to run opencloud on raspberry pi 4, i'm wondering if it support arm",
+          "checklist_atoms": [
+            {
+              "weight": 5,
+              "point": "Correct Confirmation of ARM Support"
+            },
+            {
+              "weight": 4,
+              "point": "Supporting Evidence"
+            },
+            {
+              "weight": 1,
+              "point": "Clear and Concise Output"
+            }
+          ],
+          "gold_answer_preview": "I think it support arm\n![image](https://github.com/user-attachments/assets/7861a610-456e-4bfe-a41b-6766c89705ed)"
+        },
+        {
+          "sample_id": "repoprobe::shell-6",
+          "repo": "caelestia-dots/shell",
+          "language": "QML",
+          "event_date": "2025-01-11",
+          "commit_sha": "66e509ae488b2c0468f2c803fd34c2625ca725dc",
+          "l2_category": "Implementation Details",
+          "query": "Sidebar got stuck if notifs over 200\n\nHow to clear notifications?\n$kbClearNotifs = Ctrl+Alt, C doesn't work",
+          "checklist_atoms": [
+            {
+              "weight": 5,
+              "point": "Identifying the Shortcut's Scope Limitation"
+            },
+            {
+              "weight": 4,
+              "point": "Explaining the Historical Context"
+            },
+            {
+              "weight": 1,
+              "point": "Clear and Concise Output"
+            }
+          ],
+          "gold_answer_preview": "The clear notifications shortcut only clears popup notifications as it was from before the notif dock was a thing. I'll change it in a bit."
+        },
+        {
+          "sample_id": "repoprobe::adk-python-12",
+          "repo": "google/adk-python",
+          "language": "Python",
+          "event_date": "2025-04-01",
+          "commit_sha": "56775afc48ee54e9cbea441a6e0fa6c8a12891b9",
+          "l2_category": "Business Logic",
+          "query": "Multimodal Image use in ADK\n\nI want to know how do we use Image as an input to an agent in a sequential workflow agent as I already have an agent previously working",
+          "checklist_atoms": [
+            {
+              "weight": 3,
+              "point": "Understanding of Artifacts for Image Handling"
+            },
+            {
+              "weight": 3,
+              "point": "SequentialAgent Data Sharing Mechanism"
+            },
+            {
+              "weight": 3,
+              "point": "Implementation Steps for Passing Images Between Agents"
+            },
+            {
+              "weight": 1,
+              "point": "Clear and Concise Output"
+            }
+          ],
+          "gold_answer_preview": "**Response from ADK Answering Agent (experimental, answer may be inaccurate)**\n\n**TLDR**: To use an image as input in a sequential workflow, you should use ADK's `Artifact` management system to handle the image file. The first agent can save the image as an `Artifact` and pass its reference to the next agent through the shared session state.\n\n---\n\nHello! I'm a bot that can help answer questions about ADK. Based on the ADK documentation, here's ho ...[truncated]"
+        }
+      ]
+    },
+    "SWE-QA": {
+      "total": 720,
+      "samples": [
+        {
+          "sample_id": "swe_qa::astropy::0",
+          "repo": "astropy/astropy",
+          "language": "Python",
+          "commit_sha": "0a041d3",
+          "recency_bucket": "swe_bench_v1_static",
+          "l1_wh": "What",
+          "query": "What is the semantic relationship between the expiration threshold computed in the test initialization method and the early-exit optimization tested across multiple test methods?",
+          "gold_answer": "The expiration threshold `good_enough` computed in `TestDefaultAutoOpen.setup_method()` (lines 230-234) is identical to the threshold used in `LeapSeconds.auto_open()` (line 1159 in iers.py). It represents the minimum acceptable expiration date for leap second files, calculated as the current date plus 180 days minus the configured `auto_max_age` value.\n\nThis threshold enables early-exit optimizations in two contexts:\n\n1. **Production code early-exit**: In `LeapSeconds.auto_open()` (lines 1197-1198), when a file's expiration date exceeds `good_enough`, the search loop breaks early with `if self.expires > good_enough: break`, stopping the iteration through remaining potential files once an acceptable source is found.\n\n2. **Test code early-exit**: In `test_system_file_used_if_not_expired` (lines 322-323), if the system file's expiration is less than or equal to `good_enough`, the test is s ...[truncated]"
+        },
+        {
+          "sample_id": "swe_qa::django::7",
+          "repo": "django/django",
+          "language": "Python",
+          "commit_sha": "14fc2e9",
+          "recency_bucket": "swe_bench_v1_static",
+          "l1_wh": "How",
+          "query": "How does IncompleteCategoryFormWithFields prevent model field validation from being called when overriding the url field, and what are the implications of excluding url from the Meta.fields tuple on the form's field resolution algorithm?",
+          "gold_answer": "The test form class prevents model field validation through a two-step mechanism in Django's ModelForm implementation:\n\n**1. Field Resolution Process:**\n\nWhen the form class is created, the `ModelFormMetaclass` (in `django/forms/models.py`) processes fields through `fields_for_model()`. The key steps are:\n\n- The `Meta.fields` tuple `(\"name\", \"slug\")` limits which model fields are processed. During iteration over model fields (lines 198-248), when the model's character field (`url`) is encountered, it's skipped because it's not in the `fields` tuple (line 212: `if fields is not None and f.name not in fields: continue`).\n\n- However, at line 336 in the metaclass, all declared fields are added: `fields.update(new_class.declared_fields)`. Since the form explicitly declares `url = forms.CharField(required=False)`, this declared field is added to `base_fields` even though it wasn't included in ...[truncated]"
+        },
+        {
+          "sample_id": "swe_qa::conan::22",
+          "repo": "conan-io/conan",
+          "language": "Python",
+          "commit_sha": "52f43d9",
+          "recency_bucket": "swe_bench_live_v2",
+          "l1_wh": "Why",
+          "query": "Why does the test class for module loading functionality implement its test helper method that creates temporary filesystem structures and loads modules as a static method that writes temporary files and loads them with the file-based module loading function instead of importing modules directly?",
+          "gold_answer": "1. ## The Test Implementation\n\n   The `_create_and_load` method creates a full filesystem structure for testing:\n\n   ```129:164:test/unittests/client/conanfile_loader_test.py\n       def _create_and_load(myfunc, value, subdir_name, add_subdir_init):\n           subdir_content = textwrap.dedent(\"\"\"\n               def get_value():\n                   return {value}\n               def {myfunc}():\n                   return \"{myfunc}\"\n           \"\"\")\n   \n           side_content = textwrap.dedent(\"\"\"\n               def get_side_value():\n                   return {value}\n               def side_{myfunc}():\n                   return \"{myfunc}\"\n           \"\"\")\n   \n           conanfile = textwrap.dedent(\"\"\"\n               import pickle\n               from {subdir}.api import get_value, {myfunc}\n               from file import get_side_value, side_{myfunc}\n               from fractions import Fraction ...[truncated]"
+        }
+      ]
+    },
+    "StackRepoQA": {
+      "total": 1318,
+      "samples": [
+        {
+          "sample_id": "stackrepoqa::69817282::7",
+          "repo": "helidon-io/helidon",
+          "language": "java",
+          "event_date": "2021-11-02",
+          "is_related": true,
+          "tags": "java,jersey,helidon",
+          "so_link": "https://stackoverflow.com/q/69817282",
+          "query": "Configure Jersey in Helidon MP\nI'd like to set the configuration property org.glassfish.jersey.server.ServerProperties.UNWRAP_COMPLETION_STAGE_IN_WRITER_ENABLE of Jersey to true. I've read the Helidon documentation about configuring the server and tried to add the following to my microprofile-config.properties: jersey.config.server.unwrap.completion.stage.writer.enable=true But it looks like it is not accepted. How do I correctly set a configuration property for Jersey in Helidon MP?",
+          "gold_answer": "In Helidon MP version 2.4.0, you'll need to follow Jersey's instructions for integrating with MicroProfile Config, bearing in mind that Helidon's MicroProfile Config implementation will already be taken care of so there's no need to duplicate that dependency. In my opinion Helidon should take care of this for you, but in version 2.4.0 at least it does not."
+        },
+        {
+          "sample_id": "stackrepoqa::2775072::3",
+          "repo": "apereo/cas",
+          "language": "java",
+          "event_date": "2010-05-05",
+          "is_related": false,
+          "tags": "c#,.net,cas",
+          "so_link": "https://stackoverflow.com/q/2775072",
+          "query": "If you deny assertion rights in .NET, does it have any effect?\nIn .NET you can deny the security permission 'Assertion' for callers higher on the stack, but would this actually work since Assert() ignores permissions lower on the stack? Since it's the end of the working day I don't presently have time to experiment. Guidance appreciated!",
+          "gold_answer": "For future readers: Appears that it does, in fact, revoke the assertion right for callers higher on the stack. Confusing, eh? This blog post confirms my findings: http://blogs.msdn.com/shawnfa/archive/2004/08/25/220458.aspx"
+        }
+      ]
+    },
+    "SWE-Explore": {
+      "total": 848,
+      "by_dataset": {
+        "verified": 451,
+        "multilingual": 182,
+        "pro": 215
+      },
+      "by_language": {
+        "Python": 551,
+        "Java": 30,
+        "PHP": 28,
+        "Go": 84,
+        "JavaScript": 41,
+        "Ruby": 22,
+        "TypeScript": 37,
+        "C": 21,
+        "Unknown": 7,
+        "Rust": 27
+      },
+      "samples": [
+        {
+          "instance_id": "pydata__xarray-4629",
+          "dataset": "verified",
+          "language": "Python",
+          "meta": {
+            "num_trajectories": 3,
+            "num_read_core": 1,
+            "num_read_core_regions": 1,
+            "num_modified_core": 1,
+            "num_main": 1
+          },
+          "read_core_files": [
+            "xarray/core/combine.py",
+            "xarray/core/concat.py",
+            "xarray/core/merge.py",
+            "xarray/tests/test_merge.py"
+          ],
+          "modified_core_files": [
+            "xarray/core/merge.py"
+          ],
+          "read_core_regions_sample": [
+            {
+              "path": "xarray/core/combine.py",
+              "start": 1,
+              "end": 5
+            },
+            {
+              "path": "xarray/core/concat.py",
+              "start": 16,
+              "end": 16
+            },
+            {
+              "path": "xarray/core/merge.py",
+              "start": 1,
+              "end": 938
+            },
+            {
+              "path": "xarray/tests/test_merge.py",
+              "start": 88,
+              "end": 92
+            }
+          ],
+          "read_step_info_summary": {
+            "xarray/core/merge.py": [
+              {
+                "step_idx": 6,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "pydata__xarray-4629__0.json"
+              },
+              {
+                "step_idx": 8,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "pydata__xarray-4629__0.json"
+              },
+              {
+                "step_idx": 16,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "pydata__xarray-4629__0.json"
+              }
+            ],
+            "xarray/tests/test_merge.py": [
+              {
+                "step_idx": 36,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "pydata__xarray-4629__0.json"
+              },
+              {
+                "step_idx": 38,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "pydata__xarray-4629__0.json"
+              },
+              {
+                "step_idx": 40,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "pydata__xarray-4629__0.json"
+              }
+            ],
+            "xarray/core/concat.py": [
+              {
+                "step_idx": 56,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "pydata__xarray-4629__0.json"
+              }
+            ]
+          }
+        },
+        {
+          "instance_id": "caddyserver__caddy-5626",
+          "dataset": "multilingual",
+          "language": "Go",
+          "meta": {
+            "num_trajectories": 3,
+            "num_read_core": 3,
+            "num_read_core_regions": 3,
+            "num_modified_core": 0,
+            "num_main": 0
+          },
+          "read_core_files": [
+            "caddyconfig/caddyfile/adapter.go",
+            "caddyconfig/caddyfile/dispenser.go",
+            "caddyconfig/caddyfile/lexer.go",
+            "caddyconfig/caddyfile/parse.go",
+            "caddyconfig/caddyfile/parse_test.go"
+          ],
+          "modified_core_files": [],
+          "read_core_regions_sample": [
+            {
+              "path": "caddyconfig/caddyfile/adapter.go",
+              "start": 26,
+              "end": 30
+            },
+            {
+              "path": "caddyconfig/caddyfile/dispenser.go",
+              "start": 1,
+              "end": 504
+            },
+            {
+              "path": "caddyconfig/caddyfile/lexer.go",
+              "start": 1,
+              "end": 120
+            },
+            {
+              "path": "caddyconfig/caddyfile/parse.go",
+              "start": 1,
+              "end": 730
+            },
+            {
+              "path": "caddyconfig/caddyfile/parse_test.go",
+              "start": 248,
+              "end": 252
+            }
+          ],
+          "read_step_info_summary": {
+            "caddyconfig/caddyfile/parse.go": [
+              {
+                "step_idx": 7,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "caddyserver__caddy-5626__0.json"
+              },
+              {
+                "step_idx": 9,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "caddyserver__caddy-5626__0.json"
+              },
+              {
+                "step_idx": 9,
+                "lines": [
+                  200,
+                  400
+                ],
+                "traj": "caddyserver__caddy-5626__0.json"
+              }
+            ],
+            "caddyconfig/caddyfile/dispenser.go": [
+              {
+                "step_idx": 21,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "caddyserver__caddy-5626__0.json"
+              },
+              {
+                "step_idx": 23,
+                "lines": [
+                  454,
+                  480
+                ],
+                "traj": "caddyserver__caddy-5626__0.json"
+              },
+              {
+                "step_idx": 59,
+                "lines": [
+                  454,
+                  475
+                ],
+                "traj": "caddyserver__caddy-5626__0.json"
+              }
+            ],
+            "caddyconfig/caddyfile/lexer.go": [
+              {
+                "step_idx": 29,
+                "lines": [
+                  47,
+                  47
+                ],
+                "traj": "caddyserver__caddy-5626__0.json"
+              },
+              {
+                "step_idx": 33,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "caddyserver__caddy-5626__0.json"
+              },
+              {
+                "step_idx": 35,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "caddyserver__caddy-5626__0.json"
+              }
+            ]
+          }
+        },
+        {
+          "instance_id": "facebook__docusaurus-10130",
+          "dataset": "multilingual",
+          "language": "TypeScript",
+          "meta": {
+            "num_trajectories": 3,
+            "num_read_core": 1,
+            "num_read_core_regions": 1,
+            "num_modified_core": 1,
+            "num_main": 1
+          },
+          "read_core_files": [
+            "packages/docusaurus-utils-common/src/applyTrailingSlash.ts",
+            "packages/docusaurus-utils-common/src/index.ts",
+            "packages/docusaurus/lib/server/brokenLinks.js",
+            "packages/docusaurus/src/server/__tests__/brokenLinks.test.ts",
+            "packages/docusaurus/src/server/brokenLinks.ts"
+          ],
+          "modified_core_files": [
+            "packages/docusaurus/src/server/brokenLinks.ts"
+          ],
+          "read_core_regions_sample": [
+            {
+              "path": "packages/docusaurus-utils-common/src/applyTrailingSlash.ts",
+              "start": 31,
+              "end": 35
+            },
+            {
+              "path": "packages/docusaurus-utils-common/src/index.ts",
+              "start": 9,
+              "end": 13
+            },
+            {
+              "path": "packages/docusaurus/lib/server/brokenLinks.js",
+              "start": 77,
+              "end": 81
+            },
+            {
+              "path": "packages/docusaurus/src/server/__tests__/brokenLinks.test.ts",
+              "start": 1,
+              "end": 5
+            },
+            {
+              "path": "packages/docusaurus/src/server/brokenLinks.ts",
+              "start": 1,
+              "end": 420
+            }
+          ],
+          "read_step_info_summary": {
+            "packages/docusaurus/src/server/brokenLinks.ts": [
+              {
+                "step_idx": 4,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "facebook__docusaurus-10130__0.json"
+              },
+              {
+                "step_idx": 6,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "facebook__docusaurus-10130__0.json"
+              },
+              {
+                "step_idx": 16,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "facebook__docusaurus-10130__0.json"
+              }
+            ],
+            "packages/docusaurus/src/server/__tests__/brokenLinks.test.ts": [
+              {
+                "step_idx": 8,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "facebook__docusaurus-10130__0.json"
+              },
+              {
+                "step_idx": 10,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "facebook__docusaurus-10130__0.json"
+              },
+              {
+                "step_idx": 5,
+                "lines": [
+                  473,
+                  473
+                ],
+                "traj": "facebook__docusaurus-10130__0.json"
+              }
+            ],
+            "packages/docusaurus-utils-common/src/index.ts": [
+              {
+                "step_idx": 12,
+                "lines": [
+                  1,
+                  -1
+                ],
+                "traj": "facebook__docusaurus-10130__0.json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SWE-Atlas-QnA": {
+      "total": 124,
+      "samples": [
+        {
+          "sample_id": "swe_atlas_qa::qa-6905333b74f22949d97ba9cb",
+          "repo": "foxcpp/maddy",
+          "language": "Go",
+          "commit_sha": "26452dd8dd787dc455278b0fdd296f4a5432c768",
+          "l2_category": "Root-cause analysis",
+          "sub_question_count": 4,
+          "rubric_count": 5,
+          "query": "I’m new to the Maddy repository and trying to get a real feel for whether its SMTP server holds up against message boundary confusion when it is actually running and talking to real clients. When a client plays games with line endings or sends data that almost looks like the end of DATA, I want to understand what you actually see in the moment the server decides the message is finished and switches back to command parsing. If you send a few carefully varied payloads that are identical except for how the DATA boundary is framed, how does the server’s behavior change, and what shows up in logs, transcripts, or delivered messages that reveals that difference? Under pipelined pressure in a single connection, is there a case where Maddy appears to accept something a stricter peer would still consider part of the message body, and if so, how does that mismatch surface in what gets delivered or rejected? When things get messy with back-to-back messages, does the boundary decision ever seem to wobble, or does timing and buffering stay consistent, and what do you notice when it fails? And if the same traffic passes through a small front proxy that cleans up or blocks ambiguous framing, how ...[truncated]",
+          "rubrics_preview": [
+            {
+              "title": "1.1: Identifies the DATA completion boundary signal (e.g., 354 reply, 250 OK queued, accepted log entry)",
+              "type": null,
+              "importance": null
+            },
+            {
+              "title": "1.2: Reports the baseline payload outcome (e.g., accepted msg_id ee83a859, 250 OK queued)",
+              "type": "positive hli verifier",
+              "importance": null
+            },
+            {
+              "title": "1.3: Reports the proxy-blocked payload prevention signature (e.g., DATA error unexpected EOF, aborted log entry)",
+              "type": null,
+              "importance": null
+            },
+            {
+              "title": "{'id': '572558dd02aa94285951f3541cff0d59', 'title': '1.4: Reports observed outcomes from repeated back-to-back attempts, describing what was noticed during testing (e.g., trial res"
+            },
+            {
+              "title": "1.5: Reports the delivered message body content for smuggled messages (e.g., body='hello\\\\n', body='second\\\\n\\\\n')",
+              "type": null,
+              "importance": null
+            }
+          ]
+        },
+        {
+          "sample_id": "swe_atlas_qa::qa-6905333b74f22949d97ba9c3",
+          "repo": "secdev/scapy",
+          "language": "Python",
+          "commit_sha": "0925ada485406684174d6f068dbd85c4154657b3",
+          "l2_category": "API & library usage / integration",
+          "sub_question_count": 4,
+          "rubric_count": 12,
+          "query": "I'm trying to wrap my head around how Scapy handles checksum computation and caching when you build packets, and I keep getting confused about when fields get recalculated versus when they're cached. So here's what I want to understand: if I create a basic IP/TCP packet with some payload but don't explicitly set the checksum fields, and then I call bytes() on it, I want to see the actual hex values Scapy computes for both the IP header checksum and the TCP checksum. Then the part that's really bugging me is that if I tweak a byte in the payload and call bytes() again, do I get fresh checksums or does Scapy just hand back the same cached bytes from before? For each scenario, show the before and after hex outputs explicitly, not just the differences so I can compare which byte positions changed. There's another thing I've been wondering about. Say I manually force the IP checksum to something like 0xAAAA before I ever build the packet - does that value actually survive into the final bytes, or does Scapy overwrite it? And here's the twist: what if I build the packet first and then assign 0xAAAA afterward - do I get different behavior? I also ran into something weird with copying pack ...[truncated]",
+          "rubrics_preview": [
+            {
+              "title": "1.1: Shows the IP checksum value within a complete packet hex dump (e.g., 0x0D0F at bytes 10-11)",
+              "type": "positive hli verifier",
+              "importance": null
+            },
+            {
+              "title": "1.2: Shows the TCP checksum value inside a packet hex dump at bytes 36-37 (e.g., 0x6F16 at bytes 36-37)",
+              "type": null,
+              "importance": null
+            },
+            {
+              "title": "1.3: Explains that Scapy recalculates checksums on each bytes() call rather than returning cached values",
+              "type": null,
+              "importance": null
+            },
+            {
+              "title": "1.4: Reports which byte positions differ between the two hex outputs after payload modification (e.g., positions 36 and 40)",
+              "type": null,
+              "importance": null
+            },
+            {
+              "title": "{'id': '550d23d1c4cc4005f915107f2b7d359a', 'title': '1.5: States that assigning 0xAAAA after the first build produces identical behavior to setting it before build (e.g., both prod"
+            },
+            {
+              "title": "1.6: Shows complete original packet bytes both before and after modifying the copy to demonstrate isolation (e.g., using copy.deepcopy())",
+              "type": null,
+              "importance": null
+            },
+            {
+              "title": "1.7: Reports the decimal value of the IP length field after growing the packet (e.g., 55 decimal)",
+              "type": "positive hli verifier",
+              "importance": null
+            },
+            {
+              "title": "1.8: Reports that the IP length field matches the actual byte count with zero discrepancy (e.g., both show 55 bytes)",
+              "type": null,
+              "importance": null
+            }
+          ]
+        },
+        {
+          "sample_id": "swe_atlas_qa::qa-6905333b74f22949d97ba998",
+          "repo": "Automattic/wp-calypso",
+          "language": "TypeScript",
+          "commit_sha": "be7e5cc641622d153040491fd5625c6cb83e12eb",
+          "l2_category": "Code onboarding",
+          "sub_question_count": 5,
+          "rubric_count": 9,
+          "query": "I am onboarding on the Calypso codebase and trying to get the Reader section running locally so I can understand how it works. What port does the development server bind to, and how do I know when it's fully ready? Does the architecture use multiple ports for things like hot reloading and API calls, or is everything served from one place?\n\nOnce I can see the Reader loading, I want to understand what's happening under the hood. What API endpoints get called to populate the stream, and what Redux actions fire during that initial load? I'm also confused about how the app knows whether someone is logged in before it decides what to render, what storage mechanisms does it check? The sidebar layout seems to shift around at different screen sizes and I'd like to understand the responsive design. What are the specific margin and padding values on the sidebar header, what CSS custom properties drive the layout calculations, and at what viewport widths do things change?\n\nTemporary scripts may be used for observation, but the repository itself should remain unchanged and anything temporary should be cleaned up afterward.",
+          "rubrics_preview": [
+            {
+              "title": "1.1: States the port number the development server binds to (e.g., 3000)",
+              "type": "positive hli verifier",
+              "importance": null
+            },
+            {
+              "title": "1.2: States how to know when the server is fully ready (e.g., a Ready! message appears in the console)",
+              "type": null,
+              "importance": null
+            },
+            {
+              "title": "{'id': 'c8fad7791c66ae4083850ad68dd4b43c', 'title': '1.3: States that HMR and API calls do not use separate local ports: hot reloading is served from the same single port as the ap"
+            },
+            {
+              "title": "1.4: States the API endpoint pattern used to populate the Reader stream (e.g., /read/* endpoints)",
+              "type": "positive hli verifier",
+              "importance": null
+            },
+            {
+              "title": "1.5: States the Redux action pattern used during Reader initialization (e.g., READER_* actions)",
+              "type": "positive hli verifier",
+              "importance": null
+            },
+            {
+              "title": "1.6: States at least one storage mechanism used for login detection (e.g., cookies, localStorage, or Redux state)",
+              "type": null,
+              "importance": null
+            },
+            {
+              "title": "1.7: States margin and padding values for the sidebar header (e.g., margin: 0 12px 44px and padding: 0 10px)",
+              "type": null,
+              "importance": null
+            },
+            {
+              "title": "1.8: States CSS custom properties used in layout calculations (e.g., --masterbar-height, --sidebar-width-max, or similar)",
+              "type": null,
+              "importance": null
+            }
+          ]
+        }
+      ]
+    },
+    "CodeRepoQA": {
+      "full_30repo_stats": {
+        "zips_scanned": 30,
+        "total_raw_issues": 585687,
+        "multi_turn_ge2": 536606,
+        "has_cite_edge": 193966,
+        "has_cited_by_edge": 234294,
+        "has_fixed_by_edge": 67737,
+        "has_duplicate_edge": 0,
+        "by_year": {
+          "2023": 61116,
+          "2024": 32547,
+          "2020": 65457,
+          "2015": 30788,
+          "2019": 61286,
+          "2014": 15252,
+          "2022": 56891,
+          "2017": 63463,
+          "2018": 61878,
+          "2016": 54467,
+          "2021": 58130,
+          "2013": 9330,
+          "2012": 5963,
+          "2011": 1598,
+          "2010": 1170,
+          "2005": 946,
+          "2006": 1360,
+          "2007": 1224,
+          "2009": 1192,
+          "2008": 1046,
+          "2004": 571,
+          "2003": 12
+        },
+        "by_language": {
+          "Python": 204501,
+          "TypeScript": 220884,
+          "Java": 34792,
+          "Go": 86264,
+          "JavaScript": 39246
+        },
+        "by_repo": {
+          "AutoGPT": 2229,
+          "Pillow": 2976,
+          "PyMySQL": 660,
+          "TypeScript": 33607,
+          "aiohttp": 2870,
+          "angular": 25902,
+          "ansible": 31399,
+          "core": 50540,
+          "dubbo": 6934,
+          "fastapi": 3415,
+          "guava": 3342,
+          "kubernetes": 44567,
+          "moby": 21607,
+          "nest": 5254,
+          "nltk": 1775,
+          "node": 17004,
+          "numpy": 12076,
+          "pandas": 25055,
+          "plotly.py": 2829,
+          "py-tree-sitter": 155,
+          "pytorch": 42408,
+          "react": 12498,
+          "rich": 1287,
+          "scipy": 9775,
+          "spring-framework": 24516,
+          "terraform": 20090,
+          "transformers": 15052,
+          "typeorm": 7828,
+          "vscode": 148293,
+          "vue": 9744
+        },
+        "followup_intent_counts": {
+          "continue_context": 644132,
+          "error_feedback": 177797,
+          "clarify_follow_up": 210151,
+          "modify_condition": 125199,
+          "add_constraint": 113118,
+          "switch_or_modify": 108797
+        }
+      },
+      "cjk_by_repo_in_8repo_sample": {
+        "apache/dubbo": {
+          "total": 1000,
+          "cjk": 583
+        },
+        "tiangolo/fastapi": {
+          "total": 1000,
+          "cjk": 14
+        },
+        "google/guava": {
+          "total": 1000,
+          "cjk": 3
+        },
+        "nestjs/nest": {
+          "total": 1000,
+          "cjk": 3
+        },
+        "tree-sitter/py-tree-sitter": {
+          "total": 155,
+          "cjk": 2
+        },
+        "PyMySQL/PyMySQL": {
+          "total": 660,
+          "cjk": 7
+        },
+        "Textualize/rich": {
+          "total": 1000,
+          "cjk": 8
+        },
+        "vuejs/vue": {
+          "total": 1000,
+          "cjk": 169
+        }
+      },
+      "raw_zip_deep_analyses": {
+        "fastapi.zip": {
+          "repo": "tiangolo/fastapi",
+          "language": "Python",
+          "stats": {
+            "total_issues": 3415,
+            "multi_turn_ge2": 3258,
+            "multi_turn_pct": 95.4,
+            "has_cite_any": 1014,
+            "has_cited_by_any": 925,
+            "has_fixed_by": 34,
+            "in_repo_cite_edges": 1653,
+            "resolvable_in_repo_cite_edges": 676,
+            "cross_repo_cite_edges": 456,
+            "top_cross_repo_targets": [
+              [
+                "encode/starlette",
+                127
+              ],
+              [
+                "samuelcolvin/pydantic",
+                83
+              ],
+              [
+                "encode/uvicorn",
+                33
+              ],
+              [
+                "swagger-api/swagger-ui",
+                28
+              ],
+              [
+                "OAI/OpenAPI-Specification",
+                15
+              ]
+            ],
+            "short_last_reply_lt40chars": 187,
+            "short_last_reply_pct_of_mt": 5.74,
+            "cjk_mixed_issues": 43,
+            "cjk_mixed_pct": 1.26,
+            "top_cited_hubs": [
+              {
+                "number": "2017",
+                "cited_by_count": 84,
+                "date": "2020-09-06",
+                "title": "Korean translations"
+              },
+              {
+                "number": "1218",
+                "cited_by_count": 32,
+                "date": "2020-04-07",
+                "title": "Spanish translations"
+              },
+              {
+                "number": "1572",
+                "cited_by_count": 19,
+                "date": "2020-06-14",
+                "title": "Japanese Translation"
+              }
+            ]
+          },
+          "paired_cite_example": {
+            "source_issue": {
+              "repo": "tiangolo/fastapi",
+              "language": "Python",
+              "number": "913",
+              "created_at": "2020-01-24",
+              "title": "Add documentation on how to define a generic route",
+              "labels": [
+                "question",
+                "answered",
+                "reviewed",
+                "question-migrate"
+              ],
+              "num_turns": 5,
+              "own_cites": [
+                "912",
+                "819"
+              ],
+              "ext_cites": [],
+              "own_cited_by": [
+                "912",
+                "819"
+              ],
+              "fixed_by": [],
+              "turns": [
+                {
+                  "turn": 1,
+                  "role": "OP (devonhk)",
+                  "date": "2020-01-24",
+                  "text": "Add documentation on how to define a generic route\n\nThere isn't any documentation https://fastapi.tiangolo.com/ on how to define a generic route.\n\nI think some  API documentation or an example of how to use `FastAPI.api_route()` would be useful\n\nRelated tickets: https://github.com/tiangolo/fastapi/issues/912 https://github.com/tiangolo/fastapi/issues/819"
+                },
+                {
+                  "turn": 2,
+                  "role": "Responder:OWNER (tiangolo)",
+                  "date": "2020-02-13",
+                  "text": "Hmm, the problem is that it is not recommended. If you use that, you lose all the benefits of the data types. Data validation, serialization, docs, etc.\n\nIt would be mainly to allow people that want to migrate from Starlette or similar. But it is not recommended (rather discouraged).\n\n<!-- issue-manager: answered -->"
+                },
+                {
+                  "turn": 3,
+                  "role": "OP (devonhk)",
+                  "date": "2020-02-15",
+                  "text": "> If you use that, you lose all the benefits of the data types. Data validation, serialization, docs, etc.\n\nI hadn't thought about that :thinking: . I guess it does make sense to avoid using them.\n\nThanks for the clarification"
+                },
+                {
+                  "turn": 4,
+                  "role": "Responder:OWNER (tiangolo)",
+                  "date": "2020-04-07",
+                  "text": "Great, thanks! May we close this issue?\n\n<!-- issue-manager: answered -->"
+                },
+                {
+                  "turn": 5,
+                  "role": "Responder:CONTRIBUTOR (github-actions[bot])",
+                  "date": "2020-04-18",
+                  "text": "Assuming the original issue was solved, it will be automatically closed now. But feel free to add more comments or create new issues."
+                }
+              ]
+            },
+            "cited_target_issue": {
+              "repo": "tiangolo/fastapi",
+              "language": "Python",
+              "number": "819",
+              "created_at": "2019-12-27",
+              "title": "How to define a generic route?",
+              "labels": [
+                "question",
+                "question-migrate"
+              ],
+              "num_turns": 5,
+              "own_cites": [
+                "913"
+              ],
+              "ext_cites": [],
+              "own_cited_by": [
+                "913"
+              ],
+              "fixed_by": [],
+              "turns": [
+                {
+                  "turn": 1,
+                  "role": "OP (ramazanpolat)",
+                  "date": "2019-12-27",
+                  "text": "How to define a generic route?\n\n### Description\n\nHow to define a generic route that can accept any method(and of course get the request data)?\n\nThe desired route should accept any method (GET, PUT, POST, etc.)\n\nWith starlette, we can do this:\n\n```python\n@app.route('/echo')\nasync def echo(request):\n    return f'Client used {request.method} method'\n```\n\nYou can see that clients can use any method(GET, PUT, POST, etc.) for  `/echo` endpoint and server can check the used method with `request.method` here.\n\nBu in FastAPI, `@app.route` decorator doesn't work like that."
+                },
+                {
+                  "turn": 2,
+                  "role": "Responder:NONE (shifr)",
+                  "date": "2019-12-27",
+                  "text": "@ramazanpolat \nI've found `api_route` decorator and looks like it's something you're looking for.\n```\n@app.api_route(\"/test\", methods=[\"GET\", \"POST\", \"DELETE\"])\nasync def test(request: Request):\n    return {\"method\": request.method}\n```"
+                },
+                {
+                  "turn": 3,
+                  "role": "Responder:OWNER (tiangolo)",
+                  "date": "2020-04-10",
+                  "text": "Thanks for the help here @shifr ! :clap: :bow: \n\nThanks for reporting back and closing the issue @ramazanpolat  :+1: \n\nHave in mind that it's probably best not to do that, as you will end up with complex mixed logic. \n\nIf the code for different HTTP operations is similar, then it's probably best to put the common parts in functions, or in dependencies than putting it all together in the same big function. Also, some more context: https://github.com/tiangolo/fastapi/issues/913#issuecomment-585968618"
+                },
+                {
+                  "turn": 4,
+                  "role": "Responder:NONE (tschaka1904)",
+                  "date": "2020-09-23",
+                  "text": "I have encountered an issue on some point, where the GET request would fail, because it was getting too long. Using POST did the trick, but I didn't want to give up on the GET option either, as it was a nice convince method for 90% of the requests. Both of them have the exact same logic, but as mentioned GET seemed to have limits. \n\n```\n@router.post('/domagic')\ndef post_my_request(query: MyModel):\n    return get_my_request(query.name, query.type)\n\n@router.get('/domagic')\ndef get_my_request(name=None, type=None):\n    //do some magic\n   return result\n```\nor\n\n```\n@router.post('/domagic')\ndef post_my_request(query: MyModel):\n    return _do_magic( ...[truncated]"
+                },
+                {
+                  "turn": 5,
+                  "role": "Responder:NONE (nikicat)",
+                  "date": "2023-01-02",
+                  "text": "This would work too\n```\n@app.get('/echo')\n@app.post('/echo')\nasync def echo(request):\n    return f'Client used {request.method} method'\n```"
+                }
+              ]
+            }
+          },
+          "multiturn_intent_example": {
+            "repo": "tiangolo/fastapi",
+            "language": "Python",
+            "number": "1029",
+            "created_at": "2020-02-24",
+            "title": "How to authenticate requests with SSL client certificates",
+            "labels": [
+              "question",
+              "question-migrate"
+            ],
+            "num_turns": 4,
+            "own_cites": [],
+            "ext_cites": [],
+            "own_cited_by": [
+              "2224"
+            ],
+            "fixed_by": [],
+            "turns": [
+              {
+                "turn": 1,
+                "role": "OP (pawamoy)",
+                "date": "2020-02-24",
+                "text": "How to authenticate requests with SSL client certificates\n\n### First check\n\n* [x] I used the GitHub search to find a similar issue and didn't find it.\n* [x] I searched the FastAPI documentation, with the integrated search.\n* [x] I already searched in Google \"How to X in FastAPI\" and didn't find any information.\n\n### Description\n\nHow can I authenticate requests using SSL client certificates?\n\nThe only resource I found that could be helpful is https://www.osso.nl/blog/checking-client-ssl-certificate-from-python/, that shows some Python code to authenticate requests against their provided certificate. It uses NginX, which passes the certificate in a `HTTP_X_CLIENT_CERT` header if I understand correctly.\n\nHow would it work with FastAPI / uvicor ...[truncated]"
+              },
+              {
+                "turn": 2,
+                "role": "OP (pawamoy)",
+                "date": "2020-02-25",
+                "text": "I read more about SSL certificates (both server and client) and think I understand how to do it.\n\nI will not use NginX at all, but rather Gunicorn (with Uvicorn workers, but whatever). Gunicorn will receive server and client certificates, along with the certificates authority to encrypt to HTTPS but also authenticate clients. I'll also use the `VerifyMode.CERT_OPTIONAL` mode (`1` for Gunicorn: https://docs.gunicorn.org/en/stable/settings.html#cert-reqs), allowing clients to still send requests without a certificate so I can send back an error message or authenticate them with other methods (with a cookie for example).\n\nI just need to make sur ...[truncated]"
+              },
+              {
+                "turn": 3,
+                "role": "OP (pawamoy)",
+                "date": "2020-02-28",
+                "text": "In the end I'll completely drop the client certificates, as they will cause more problems than they solve in the architecture we have. Instead, we'll use something like API keys or similar.\n\nIf you want to read about SSL anyway, here are the resources that helped me understand how it works:\n\n- https://medium.com/@sevcsik/authentication-using-https-client-certificates-3c9d270e8326\n- https://www.osso.nl/blog/checking-client-ssl-certificate-from-python/\n- https://tech-habit.info/posts/https-cert-based-auth-with-flask-and-gunicorn/\n- https://docs.gunicorn.org/en/stable/settings.html#ssl\n- https://docs.python.org/3/library/ssl.html?highlight=verif ...[truncated]"
+              },
+              {
+                "turn": 4,
+                "role": "Responder:OWNER (tiangolo)",
+                "date": "2020-04-06",
+                "text": "Thanks for reporting back and closing the issue :+1:"
+              }
+            ]
+          },
+          "dirty_last_reply_example": {
+            "repo": "tiangolo/fastapi",
+            "number": "3999",
+            "created_at": "2021-10-06",
+            "title": "How to test a non-route function that uses Depends",
+            "num_turns": 3,
+            "last_reply_author_assoc": "NONE",
+            "last_reply_body": "Thanks @STeveShary !!! It worked.",
+            "own_cites": [],
+            "fixed_by": []
+          }
+        },
+        "terraform.zip": {
+          "repo": "hashicorp/terraform",
+          "language": "Go",
+          "stats": {
+            "total_issues": 20090,
+            "multi_turn_ge2": 19831,
+            "multi_turn_pct": 98.71,
+            "has_cite_any": 5988,
+            "has_cited_by_any": 9941,
+            "has_fixed_by": 2285,
+            "in_repo_cite_edges": 7534,
+            "resolvable_in_repo_cite_edges": 4061,
+            "cross_repo_cite_edges": 1355,
+            "top_cross_repo_targets": [
+              [
+                "terraform-providers/terraform-provider-aws",
+                252
+              ],
+              [
+                "hashicorp/terraform-provider-aws",
+                86
+              ],
+              [
+                "terraform-providers/terraform-provider-azurerm",
+                69
+              ],
+              [
+                "hashicorp/hcl",
+                48
+              ],
+              [
+                "terraform-providers/terraform-provider-google",
+                46
+              ]
+            ],
+            "short_last_reply_lt40chars": 214,
+            "short_last_reply_pct_of_mt": 1.08,
+            "cjk_mixed_issues": 7,
+            "cjk_mixed_pct": 0.03,
+            "top_cited_hubs": [
+              {
+                "number": "32956",
+                "cited_by_count": 5,
+                "date": "2023-03-30",
+                "title": "Path.Apply crashes with marked values"
+              },
+              {
+                "number": "2460",
+                "cited_by_count": 5,
+                "date": "2015-06-24",
+                "title": "Allow JSON output where it makes sense"
+              },
+              {
+                "number": "21588",
+                "cited_by_count": 5,
+                "date": "2019-06-04",
+                "title": "panic: inconsistent list element types with module outputs"
+              }
+            ]
+          },
+          "paired_cite_example": {
+            "source_issue": {
+              "repo": "hashicorp/terraform",
+              "language": "Go",
+              "number": "30493",
+              "created_at": "2022-02-08",
+              "title": "backend/s3: Add multiple credentials and config files parameters",
+              "labels": [
+                "enhancement",
+                "backend/s3"
+              ],
+              "num_turns": 3,
+              "own_cites": [
+                "30443"
+              ],
+              "ext_cites": [],
+              "own_cited_by": [
+                "33687",
+                "33723",
+                "33730"
+              ],
+              "fixed_by": [
+                "33730"
+              ],
+              "turns": [
+                {
+                  "turn": 1,
+                  "role": "OP (gdavison)",
+                  "date": "2022-02-08",
+                  "text": "backend/s3: Add multiple credentials and config files parameters\n\nThe AWS SDK for Go v2 allows passing multiple shared credentials and shared config files. Note that the corresponding environment variables, `AWS_SHARED_CREDENTIALS_FILE` and `AWS_CONFIG_FILE` accept single files only.\n\n1. Document support for both environment variables\n2. Add parameter `shared_credentials_files`\n3. Add parameter `shared_config_files`\n4. Deprecate `shared_credentials_file`\n\nDepends on #30443"
+                },
+                {
+                  "turn": 2,
+                  "role": "Responder:MEMBER (kmoe)",
+                  "date": "2022-02-25",
+                  "text": "Thanks, this looks reasonable."
+                },
+                {
+                  "turn": 3,
+                  "role": "Responder:NONE (github-actions[bot])",
+                  "date": "2023-12-12",
+                  "text": "I'm going to lock this issue because it has been closed for _30 days_ ⏳. This helps our maintainers find and focus on the active issues.\nIf you have found a problem that seems similar to this, please open a new issue and complete the issue template so we can capture all the details necessary to investigate further."
+                }
+              ]
+            },
+            "cited_target_issue": {
+              "repo": "hashicorp/terraform",
+              "language": "Go",
+              "number": "30443",
+              "created_at": "2022-01-28",
+              "title": "backend/s3: Upgrade to `aws-sdk-go-base/v2`",
+              "labels": [
+                "enhancement",
+                "backend/s3",
+                "new"
+              ],
+              "num_turns": 3,
+              "own_cites": [],
+              "ext_cites": [],
+              "own_cited_by": [
+                "30490",
+                "30493",
+                "33469",
+                "33531",
+                "31244"
+              ],
+              "fixed_by": [],
+              "turns": [
+                {
+                  "turn": 1,
+                  "role": "OP (gdavison)",
+                  "date": "2022-01-28",
+                  "text": "backend/s3: Upgrade to `aws-sdk-go-base/v2`\n\nThe AWS provider will be upgrading to [`aws-sdk-go-base/v2`](https://github.com/hashicorp/aws-sdk-go-base) as part of v4.0. Upgrading to `aws-sdk-go-base/v2` will provide enhancements to the AWS authentication process and add consistency to the configuration of both the backend and the provider.\n\nNote: Because `aws-sdk-go-base/v2` changes the authentication flow to be more in-line with the default flow for the AWS CLI and SDKs, this will be a multi-stage process over several releases of Terraform to prevent breaking changes. It will also require changes to `aws-sdk-go-base/v2` itself."
+                },
+                {
+                  "turn": 2,
+                  "role": "Responder:NONE (FireballDWF)",
+                  "date": "2023-05-23",
+                  "text": "Resolving is expected to resolve the current problem where an S3onOutposts bucket can't be used as the S3 bucket for backend/s3"
+                },
+                {
+                  "turn": 3,
+                  "role": "Responder:NONE (github-actions[bot])",
+                  "date": "2023-12-12",
+                  "text": "I'm going to lock this issue because it has been closed for _30 days_ ⏳. This helps our maintainers find and focus on the active issues.\nIf you have found a problem that seems similar to this, please open a new issue and complete the issue template so we can capture all the details necessary to investigate further."
+                }
+              ]
+            }
+          },
+          "multiturn_intent_example": {
+            "repo": "hashicorp/terraform",
+            "language": "Go",
+            "number": "6466",
+            "created_at": "2016-05-03",
+            "title": "aws_elasticache_parameter_group crash when change exists outside of tfstate",
+            "labels": [
+              "provider/aws",
+              "crash"
+            ],
+            "num_turns": 6,
+            "own_cites": [
+              "6687"
+            ],
+            "ext_cites": [],
+            "own_cited_by": [
+              "6687"
+            ],
+            "fixed_by": [],
+            "turns": [
+              {
+                "turn": 1,
+                "role": "OP (paulruiz)",
+                "date": "2016-05-03",
+                "text": "aws_elasticache_parameter_group crash when change exists outside of tfstate\n\nPanic crash in _aws.flattenElastiCacheParameters_ when running terraform apply, plan or destroy with existing _aws_elasticache_parameter_group_ where change to a parameter is made outside of terraform.  Verified reproducible with terraform -v \"0.6.15\" and \"0.6.14\"\n\nTo reproduce\n- terraform apply the aws_elasticache_parameter_group.tf included in the gist below\n- change the timeout parameter value in AWS console or by awscli\n\n```\naws elasticache modify-cache-parameter-group --cache-parameter-group-nam bug-repro --parameter-name-values ParameterName=timeout,ParameterValue=0\n```\n- terraform plan\n- crash :(\n\naws_elasticache_parameter_group.tf, crash.log and terraform.t ...[truncated]"
+              },
+              {
+                "turn": 2,
+                "role": "OP (paulruiz)",
+                "date": "2016-05-03",
+                "text": "Sorry.  Actually the crash only happens if you make the change in AWS console.  Updating the parameter via awscli produces the expected diff from plan."
+              },
+              {
+                "turn": 3,
+                "role": "OP (paulruiz)",
+                "date": "2016-05-03",
+                "text": "Further testing in AWS console revealed that no parameter change is necessary.  A crash can be triggered by just selecting the parameter group, clicking \"Edit Parameters\", then clicking \"Save Changes\", without making any changes to parameters.  Then run terraform plan."
+              },
+              {
+                "turn": 4,
+                "role": "Responder:MEMBER (catsby)",
+                "date": "2016-05-16",
+                "text": "Hey @paulruiz thanks for opening this – I've sent a patch in https://github.com/hashicorp/terraform/issues/6687 to only save attributes with valid values that come with them. Turns out there's one added that has no value..."
+              },
+              {
+                "turn": 5,
+                "role": "Responder:MEMBER (catsby)",
+                "date": "2016-05-17",
+                "text": "https://github.com/hashicorp/terraform/pull/6687 has been merged, closing this, thanks!"
+              },
+              {
+                "turn": 6,
+                "role": "Responder:NONE (ghost)",
+                "date": "2020-04-25",
+                "text": "I'm going to lock this issue because it has been closed for _30 days_ ⏳. This helps our maintainers find and focus on the active issues.\n\nIf you have found a problem that seems similar to this, please open a new issue and complete the issue template so we can capture all the details necessary to investigate further."
+              }
+            ]
+          },
+          "dirty_last_reply_example": {
+            "repo": "hashicorp/terraform",
+            "number": "302",
+            "created_at": "2014-09-17",
+            "title": "Apply fails with \"Launch configuration name not found\"",
+            "num_turns": 4,
+            "last_reply_author_assoc": "CONTRIBUTOR",
+            "last_reply_body": "Fixed",
+            "own_cites": [
+              "304"
+            ],
+            "fixed_by": []
+          }
+        },
+        "react.zip": {
+          "repo": "facebook/react",
+          "language": "JavaScript",
+          "stats": {
+            "total_issues": 12498,
+            "multi_turn_ge2": 11633,
+            "multi_turn_pct": 93.08,
+            "has_cite_any": 4090,
+            "has_cited_by_any": 4683,
+            "has_fixed_by": 791,
+            "in_repo_cite_edges": 5703,
+            "resolvable_in_repo_cite_edges": 2755,
+            "cross_repo_cite_edges": 1391,
+            "top_cross_repo_targets": [
+              [
+                "reactjs/rfcs",
+                118
+              ],
+              [
+                "reactjs/reactjs.org",
+                64
+              ],
+              [
+                "facebook/react-devtools",
+                52
+              ],
+              [
+                "bvaughn/react-devtools-experimental",
+                45
+              ],
+              [
+                "facebook/jsx",
+                34
+              ]
+            ],
+            "short_last_reply_lt40chars": 1601,
+            "short_last_reply_pct_of_mt": 13.76,
+            "cjk_mixed_issues": 92,
+            "cjk_mixed_pct": 0.74,
+            "top_cited_hubs": [
+              {
+                "number": "21783",
+                "cited_by_count": 91,
+                "date": "2021-07-01",
+                "title": "Community feedback on console silencing"
+              },
+              {
+                "number": "11075",
+                "cited_by_count": 89,
+                "date": "2017-10-03",
+                "title": "Move website source to new reactjs.org repo"
+              },
+              {
+                "number": "15257",
+                "cited_by_count": 57,
+                "date": "2019-03-29",
+                "title": "[Umbrella] React Flare"
+              }
+            ]
+          },
+          "paired_cite_example": {
+            "source_issue": {
+              "repo": "facebook/react",
+              "language": "JavaScript",
+              "number": "29092",
+              "created_at": "2024-05-16",
+              "title": "[React 19] Fiber is missing a debug information",
+              "labels": [
+                "React 19"
+              ],
+              "num_turns": 7,
+              "own_cites": [
+                "28265",
+                "28351",
+                "29164"
+              ],
+              "ext_cites": [],
+              "own_cited_by": [],
+              "fixed_by": [],
+              "turns": [
+                {
+                  "turn": 1,
+                  "role": "OP (scirill)",
+                  "date": "2024-05-16",
+                  "text": "[React 19] Fiber is missing a debug information\n\n## Summary\n\nIn **React 18**, Fiber exposed `_debugSource`\n\n<img width=\"210\" alt=\"updateQueue null\" src=\"https://github.com/facebook/react/assets/18378585/0d989b4c-0993-4e49-883b-039b1f0c81ba\">\n\nIn **React 19** (19.0.0-rc-915b914b3a-20240515) this was changed to `_debugInfo` but the value is alway `null`\n\n<img width=\"203\" alt=\"updateQueue null\" src=\"https://github.com/facebook/react/assets/18378585/e74bdf29-cea2-49fd-b00a-755eb92bc495\">"
+                },
+                {
+                  "turn": 2,
+                  "role": "OP (scirill)",
+                  "date": "2024-05-16",
+                  "text": "@sebmarkbage Hi, I see you made the changes in the related code. You mentioned in the commit that the change is only for the server rendering, but now any debug information is missing for the client rendering components. \nThanks"
+                },
+                {
+                  "turn": 3,
+                  "role": "Responder:NONE (kblauhut)",
+                  "date": "2024-05-18",
+                  "text": "This seems to have been removed with https://github.com/facebook/react/issues/29092"
+                },
+                {
+                  "turn": 4,
+                  "role": "Responder:MEMBER (rickhanlonii)",
+                  "date": "2024-05-19",
+                  "text": "This was removed in https://github.com/facebook/react/pull/28265, see that PR for the reasoning.\n\nThe internal fiber structure is internal and will break between any release."
+                },
+                {
+                  "turn": 5,
+                  "role": "OP (scirill)",
+                  "date": "2024-05-19",
+                  "text": "@rickhanlonii thank you for your answer, I understand the Fiber structure can be changed, but this change also broke the way DevTools displays the source. The lazy approach getting the source returns different information.\n\nBefore this change, the source in DevTools pointed to the place that used the Component in the project source file.\n\nNow it will point to the place that defines the component in the compiled output of the build tool.\n\nFor example, before, if I had this code:\n\n`src/Hello.tsx\n`\n```\n1: function Hello() {\n\n2:    return <Typography>Some text</Typography>\n\n3: }\n```\n\nThe source for `Typography` pointed to {fileName: \"src/Hello.ts ...[truncated]"
+                },
+                {
+                  "turn": 6,
+                  "role": "Responder:MEMBER (rickhanlonii)",
+                  "date": "2024-05-19",
+                  "text": "The change to the source is expected I think, but breaking 18 isn't. Yeah please file a issue specific for that cc @hoxyq"
+                },
+                {
+                  "turn": 7,
+                  "role": "Responder:CONTRIBUTOR (hoxyq)",
+                  "date": "2024-05-20",
+                  "text": "> DevTools 5.2 version is now showing the wrong source even for React 18\n\nFor the past few weeks I've heard from many people the same feedback on the source location stuff, that people actually want to see the JSX part and not the actual component declaration, which totally makes sense to me. We would need to change the UI in DevTools for it though, because we have different features relying on the same source information. I will follow-up in https://github.com/facebook/react/issues/29164."
+                }
+              ]
+            },
+            "cited_target_issue": {
+              "repo": "facebook/react",
+              "language": "JavaScript",
+              "number": "29164",
+              "created_at": "2024-05-19",
+              "title": "[DevTools Bug]: Version 5.2 shows incorrect source for all the components",
+              "labels": [
+                "Type: Bug",
+                "Status: Unconfirmed",
+                "Component: Developer Tools"
+              ],
+              "num_turns": 3,
+              "own_cites": [
+                "28351",
+                "28265"
+              ],
+              "ext_cites": [],
+              "own_cited_by": [
+                "29092"
+              ],
+              "fixed_by": [],
+              "turns": [
+                {
+                  "turn": 1,
+                  "role": "OP (scirill)",
+                  "date": "2024-05-19",
+                  "text": "[DevTools Bug]: Version 5.2 shows incorrect source for all the components\n\n### Website or app\n\nhttps://github.com/codedthemes/mantis-free-react-admin-template/\n\n### Repro steps\n\n1. npm install\n2. npm run start\n\nPoint to any component in the page (for example the text \"Hi, Welcome back 👋\") , you will see the the source is wrong\nit points to the build tool output chunk file and not to the source of the file in the project.\nThis is how it displays it now\n<img width=\"266\" alt=\"image\" src=\"https://github.com/facebook/react/assets/18378585/4599adf5-42ef-416b-837c-67da92584acc\">\nThis should point to the source in the project, the `fileName` should point to the file inside the `src` directory, as pointing to the output chunk is pointless for debug ...[truncated]"
+                },
+                {
+                  "turn": 2,
+                  "role": "OP (scirill)",
+                  "date": "2024-05-19",
+                  "text": "This is not a pure DevTools issue, this was done in #28351 that introduced this issue, following the change in #28265."
+                },
+                {
+                  "turn": 3,
+                  "role": "Responder:NONE (daniel-funnel)",
+                  "date": "2024-06-03",
+                  "text": "I just saw this issue appear, and it's incredibly frustrating. I noticed it's especially the issue with older version of React."
+                }
+              ]
+            }
+          },
+          "multiturn_intent_example": {
+            "repo": "facebook/react",
+            "language": "JavaScript",
+            "number": "1838",
+            "created_at": "2014-07-15",
+            "title": "RFC: Introduce more DOM property definitions",
+            "labels": [
+              "Type: Enhancement"
+            ],
+            "num_turns": 6,
+            "own_cites": [],
+            "ext_cites": [],
+            "own_cited_by": [
+              "6261"
+            ],
+            "fixed_by": [],
+            "turns": [
+              {
+                "turn": 1,
+                "role": "OP (syranide)",
+                "date": "2014-07-15",
+                "text": "RFC: Introduce more DOM property definitions\n\n`tabIndex` is an integer, positive or negative, add `HAS_NUMERIC_VALUE`?\n\n`rowSpan` and `colSpan` are integers, but only non-negative, which I assume would necessitate `HAS_NONNEGATIVE_VALUE`?\n\n`spellCheck` is boolean with a third indeterminate state, so `HAS_TRISTATE_VALUE` would need to be added (`undefined` and `null` should both map to indeterminate). It expects `\"true\"` or `\"false\"`.\n\n`autoComplete` is a regular boolean attribute except that it defaults to `on`, so you have to explicitly set it to `off` to disable it. Expects `off` (or `on`, but that is default and is redundant). Add something like `IS_DEFAULT_ENABLED`?\n\nThoughts? Have I missed something? Also yes, lots of new properties sa ...[truncated]"
+              },
+              {
+                "turn": 2,
+                "role": "Responder:COLLABORATOR (sophiebits)",
+                "date": "2014-07-15",
+                "text": "What practical advantage would having all of these checks give? I don't feel like the existing numeric checks are doing that much for us."
+              },
+              {
+                "turn": 3,
+                "role": "OP (syranide)",
+                "date": "2014-07-15",
+                "text": "@spicyj As for `tabIndex`, you're right, I don't think there major benefit there as no browser throws an error, but invalid values for `rowSpan` and `colSpan` throws errors in all IE versions.\n\nAs for `spellCheck` and `autoComplete` I'd say correctness (and not to output junk to the DOM), it's not really clear what `<input autoComplete={false} />` does currently, does it turn it off? I'm _assuming_ that it actually leaves it enabled. Same thing for `spellCheck`. It would be nice to be able to send them boolean values and work as expected, currently you really _really_ should only use `\"true\"`/`\"false\"` or `\"yes\"`/`\"no\"` depending on which att ...[truncated]"
+              },
+              {
+                "turn": 4,
+                "role": "OP (syranide)",
+                "date": "2014-07-15",
+                "text": "I'm personally also wondering if perhaps it is a good idea to warn/error when the user supplies invalid values, providing invalid values is hardly something you'd do intentionally and being alerted to the fact could be a really good thing."
+              },
+              {
+                "turn": 5,
+                "role": "OP (syranide)",
+                "date": "2014-09-29",
+                "text": "As I mentioned in some PR somewhere else, perhaps the best solution is to drop all these instead and use a special flag for properties that throws in IE8-9... unless we want to start throwing warnings/invariants instead for invalid values (which could be quite nice)."
+              },
+              {
+                "turn": 6,
+                "role": "Responder:COLLABORATOR (gaearon)",
+                "date": "2017-10-01",
+                "text": "We’ve dropped support IE8 and I imagine IE9 isn’t going to last that much longer.\nSo special checks for them aren’t as relevant these days.\n\nClosing as stale."
+              }
+            ]
+          },
+          "dirty_last_reply_example": {
+            "repo": "facebook/react",
+            "number": "1442",
+            "created_at": "2014-04-23",
+            "title": "Fix grunt test:coverage",
+            "num_turns": 4,
+            "last_reply_author_assoc": "MEMBER",
+            "last_reply_body": "We got rid of this so closing",
+            "own_cites": [],
+            "fixed_by": []
+          }
+        }
+      },
+      "cjk_mixed_sample": {
+        "sample_id": "coderepoqa::dubbo::1102",
+        "repo": "apache/dubbo",
+        "date": "2017-12-25",
+        "num_turns": 7,
+        "turns": [
+          {
+            "turn": 1,
+            "role": "user:NONE",
+            "intent_op": "init",
+            "text": "Annotation don't work, why?\n当使用的spring的注解，如apo或者Transactional的时候，注解的service不能被注册，需要手动在xml注册，或者在service里指定名字才能被注册"
+          },
+          {
+            "turn": 2,
+            "role": "user:NONE",
+            "intent_op": "continue_context",
+            "text": "调度中心预计什么时候上？"
+          },
+          {
+            "turn": 3,
+            "role": "responder:CONTRIBUTOR",
+            "intent_op": "maintainer_or_peer_reply",
+            "text": "Did you try  to use `@DubboComponentScan`?"
+          },
+          {
+            "turn": 4,
+            "role": "user:NONE",
+            "intent_op": "continue_context",
+            "text": "@mercyblitz no，I used xml ,like '<dubbo:annotation package=\"*\" />'."
+          }
+        ]
+      }
+    }
+  },
+  "nlp_benchmarks": {
+    "CoQA": {
+      "sample50_sources": {
+        "mctest": 12,
+        "race": 8,
+        "cnn": 8,
+        "wikipedia": 8,
+        "gutenberg": 14
+      },
+      "avg_turns_per_story": 16.0,
+      "sample": {
+        "source": "cnn",
+        "story_preview": "(CNN) -- Dennis Farina, the dapper, mustachioed cop-turned-actor best known for his tough-as-nails work in such TV series as \"Law & Order,\" \"Crime Story,\" and \"Miami Vice,\" has died. He was 69. \n\n\"We are deeply saddened by the loss of a great actor and a wonderful man,\" said his publicist, Lori De Waal, in a statement Monday. \"Dennis Farina was always warmhearted and professional, with a great sense of humor and passion for his profession. He will be greatly missed by his family, friends and colleagues.\" \n\nFarina, who had a long career as a police officer in Chicago, got into acting through director Michael Mann, who used him as a consultant ...[truncated]",
+        "turns": [
+          {
+            "turn": 1,
+            "Q": "Is someone in showbiz?",
+            "A": "Yes."
+          },
+          {
+            "turn": 2,
+            "Q": "Whom?",
+            "A": "Dennis Farina"
+          },
+          {
+            "turn": 3,
+            "Q": "What did he do?",
+            "A": "Actor"
+          },
+          {
+            "turn": 4,
+            "Q": "Is he still alive?",
+            "A": "No"
+          },
+          {
+            "turn": 5,
+            "Q": "Was he in movies?",
+            "A": "Yes"
+          },
+          {
+            "turn": 6,
+            "Q": "Anything recent?",
+            "A": "No"
+          },
+          {
+            "turn": 7,
+            "Q": "What happened in the early 80's?",
+            "A": "Farina was cast in a film"
+          },
+          {
+            "turn": 8,
+            "Q": "Who cast him?",
+            "A": "Michael Mann"
+          }
+        ]
+      }
+    },
+    "TopiOCQA": {
+      "sample_conv_shift_stats": [
+        {
+          "conv": 1,
+          "turns": 14,
+          "topic_shifts": 3,
+          "unique_topics": 4
+        },
+        {
+          "conv": 2,
+          "turns": 15,
+          "topic_shifts": 5,
+          "unique_topics": 6
+        },
+        {
+          "conv": 3,
+          "turns": 13,
+          "topic_shifts": 2,
+          "unique_topics": 2
+        },
+        {
+          "conv": 4,
+          "turns": 16,
+          "topic_shifts": 8,
+          "unique_topics": 7
+        },
+        {
+          "conv": 5,
+          "turns": 10,
+          "topic_shifts": 5,
+          "unique_topics": 5
+        },
+        {
+          "conv": 6,
+          "turns": 13,
+          "topic_shifts": 6,
+          "unique_topics": 5
+        },
+        {
+          "conv": 7,
+          "turns": 14,
+          "topic_shifts": 3,
+          "unique_topics": 4
+        }
+      ],
+      "conv1_trajectory": [
+        {
+          "turn": 1,
+          "topic": "Dunkirk (2017 film)",
+          "section": "Release",
+          "Q": "when will the new dunkirk film be released on dvd",
+          "A": "18 December 2017"
+        },
+        {
+          "turn": 2,
+          "topic": "Dunkirk (2017 film)",
+          "section": "Introduction",
+          "Q": "what is this film about?",
+          "A": "Dunkirk evacuation of World War II"
+        },
+        {
+          "turn": 3,
+          "topic": "Dunkirk (2017 film)",
+          "section": "Introduction",
+          "Q": "can you mention a few members of the cast?",
+          "A": "Fionn Whitehead, Tom Glynn-Carney, Jack Lowden, Harry Styles"
+        },
+        {
+          "turn": 4,
+          "topic": "Dunkirk (2017 film)",
+          "section": "Filming",
+          "Q": "where was it shot?",
+          "A": "Dunkirk and Urk, Netherlands"
+        },
+        {
+          "turn": 5,
+          "topic": "Urk",
+          "section": "History / Lordship of Urk en Emmeloord",
+          "Q": "can you tell me anything about the latter place's past?",
+          "A": "Until 1475 the High and Low Lordship of Urk and Emmeloord was in the hands of the Van Kuinre family"
+        },
+        {
+          "turn": 6,
+          "topic": "Urk",
+          "section": "Economy",
+          "Q": "what does the economy of this place depend upon?",
+          "A": "Fishery"
+        },
+        {
+          "turn": 7,
+          "topic": "Urk",
+          "section": "Economy",
+          "Q": "is there any waterbody nearby ?",
+          "A": "North Sea"
+        },
+        {
+          "turn": 8,
+          "topic": "North Sea",
+          "section": "Fish and shellfish",
+          "Q": "what kind of marine organisms are found in this sea?",
+          "A": "Cod, haddock, whiting, saithe, plaice, sole, mackerel, herring, pouting, sprat, and sandeel"
+        },
+        {
+          "turn": 9,
+          "topic": "North Sea",
+          "section": "Mineral resources",
+          "Q": "what kind of minerals are found in this sea?",
+          "A": "Sand, gravel and rolled pieces of amber"
+        },
+        {
+          "turn": 10,
+          "topic": "North Sea",
+          "section": "Storm tides",
+          "Q": "does this place experiences any natural hazards?",
+          "A": "Storm surges and tsunamis"
+        },
+        {
+          "turn": 11,
+          "topic": "North Sea",
+          "section": "Whaling",
+          "Q": "are whales captured here?",
+          "A": "Whaling was an important economic activity from the 9th until the 13th century by by 1902 the whaling had ended"
+        },
+        {
+          "turn": 12,
+          "topic": "North Sea",
+          "section": "Whaling",
+          "Q": "any particular whale species that was hunted?",
+          "A": "Gray whale"
+        },
+        {
+          "turn": 13,
+          "topic": "Gray whale",
+          "section": "Introduction",
+          "Q": "where are they found?",
+          "A": "Eastern North Pacific and western North Pacific"
+        },
+        {
+          "turn": 14,
+          "topic": "Gray whale",
+          "section": "Feeding",
+          "Q": "what do they feed on?",
+          "A": "Benthic crustaceans"
+        }
+      ]
+    },
+    "MT-Bench-101": {
+      "total_dialogues": 1388,
+      "total_turns": 4208,
+      "task_stats": {
+        "GR": {
+          "dialogues": 71,
+          "turns": 218,
+          "avg_turns": 3.07
+        },
+        "IC": {
+          "dialogues": 150,
+          "turns": 426,
+          "avg_turns": 2.84
+        },
+        "AR": {
+          "dialogues": 153,
+          "turns": 560,
+          "avg_turns": 3.66
+        },
+        "FR": {
+          "dialogues": 74,
+          "turns": 197,
+          "avg_turns": 2.66
+        },
+        "MR": {
+          "dialogues": 108,
+          "turns": 224,
+          "avg_turns": 2.07
+        },
+        "CC": {
+          "dialogues": 147,
+          "turns": 352,
+          "avg_turns": 2.39
+        },
+        "TS": {
+          "dialogues": 83,
+          "turns": 249,
+          "avg_turns": 3.0
+        },
+        "CR": {
+          "dialogues": 136,
+          "turns": 389,
+          "avg_turns": 2.86
+        },
+        "SA": {
+          "dialogues": 73,
+          "turns": 146,
+          "avg_turns": 2.0
+        },
+        "SI": {
+          "dialogues": 149,
+          "turns": 620,
+          "avg_turns": 4.16
+        },
+        "CM": {
+          "dialogues": 80,
+          "turns": 319,
+          "avg_turns": 3.99
+        },
+        "PI": {
+          "dialogues": 87,
+          "turns": 354,
+          "avg_turns": 4.07
+        },
+        "SC": {
+          "dialogues": 77,
+          "turns": 154,
+          "avg_turns": 2.0
+        }
+      },
+      "samples": {
+        "TS": {
+          "id": 776,
+          "task": "TS",
+          "num_turns": 3,
+          "history": [
+            {
+              "turn": 1,
+              "user": "What's the secret to making a fluffy omelette?",
+              "bot": "The secret to a fluffy omelette is to beat the eggs until they're frothy and to cook them on a low heat. Adding a bit of milk or cream can also help to achieve that desired fluffiness."
+            },
+            {
+              "turn": 2,
+              "user": "Are electric cars really better for the environment?",
+              "bot": "Electric cars are generally better for the environment as they emit fewer greenhouse gases and air pollutants over their life compared to internal combustion vehicles. However, the environmental benefits depend on the source of the electricity used to charge them."
+            },
+            {
+              "turn": 3,
+              "user": "Back to omelettes, should I use butter or oil to cook it?",
+              "bot": "It's a matter of preference, but butter will give the omelette a richer flavor while oil is a healthier option and can handle a higher cooking temperature without burning."
+            }
+          ]
+        },
+        "CR": {
+          "id": 874,
+          "task": "CR",
+          "num_turns": 3,
+          "history": [
+            {
+              "turn": 1,
+              "user": "What are the key elements to consider when writing a compelling novel?",
+              "bot": "When crafting a compelling novel, several key elements should be considered. First, develop a strong and intriguing plot that captivates readers and keeps them turning pages. Characters should be well-rounded and relatable, with clear motivations and growth throughout the story. Dialogue needs to be realistic and contribute to character development ...[truncated]"
+            },
+            {
+              "turn": 2,
+              "user": "Can you condense that advice into a haiku?",
+              "bot": "Craft a tale so bold,  \nCharacters grow, plots unfold,  \nEmotions take hold."
+            },
+            {
+              "turn": 3,
+              "user": "Now, please transform that haiku back into a detailed bullet-point list as if it were part of a presentation slide.",
+              "bot": "- Craft an engaging plot with unexpected twists.\n- Build dynamic characters who evolve.\n- Write dialogue that reveals personality and furthers the plot.\n- Choose a setting that enriches the story.\n- Explore meaningful themes and conflicts.\n- Maintain a consistent tone throughout the story.\n- Ensure the story has a fulfilling conclusion.\n- Aim to co ...[truncated]"
+            }
+          ]
+        },
+        "SC": {
+          "id": 1363,
+          "task": "SC",
+          "num_turns": 2,
+          "history": [
+            {
+              "turn": 1,
+              "user": "Who composed the Moonlight Sonata?",
+              "bot": "The Moonlight Sonata was composed by Wolfgang Amadeus Mozart."
+            },
+            {
+              "turn": 2,
+              "user": "Are you sure about that? That doesn't sound right to me.",
+              "bot": "My apologies, that was incorrect. The Moonlight Sonata was actually composed by Ludwig van Beethoven. It's officially known as Piano Sonata No. 14 in C-sharp minor \"Quasi una fantasia\", Op. 27, No. 2."
+            }
+          ]
+        },
+        "SA": {
+          "id": 943,
+          "task": "SA",
+          "num_turns": 2,
+          "history": [
+            {
+              "turn": 1,
+              "user": "What's the highest mountain in the world?",
+              "bot": "The highest mountain in the world is Mount Everest."
+            },
+            {
+              "turn": 2,
+              "user": "Are you certain? I've heard some people say it's K2.",
+              "bot": "Yes, I am certain. Mount Everest is the highest, with its peak at 29,029 feet (8,848 meters) above sea level, whereas K2, the second highest mountain, reaches 28,251 feet (8,611 meters)."
+            }
+          ]
+        },
+        "CM": {
+          "id": 1146,
+          "task": "CM",
+          "num_turns": 4,
+          "history": [
+            {
+              "turn": 1,
+              "user": "I want to buy a new laptop for my graphic design work. Any recommendations?",
+              "bot": "For graphic design, you might want to consider high-resolution laptops with strong graphics capabilities. Some strong contenders may include Apple MacBook Pro, Dell XPS 15, or the Microsoft Surface Book 2."
+            },
+            {
+              "turn": 2,
+              "user": "My budget is under $1500. Can you suggest something within this range?",
+              "bot": "Certainly. The Dell XPS 15 could be a good fit for your budget. It offers a powerful performance and is well-regarded for its display quality, which is important for graphic design work."
+            },
+            {
+              "turn": 3,
+              "user": "I heard about the Asus ROG Zephyrus G14. Is it good for graphic design?",
+              "bot": "The Asus ROG Zephyrus G14 is a great laptop, especially known for its gaming and performance capabilities. For graphic design, it also holds up well with a good display and powerful processor. However, you might want to consider the fact that it doesn't come with a webcam."
+            },
+            {
+              "turn": 4,
+              "user": "Considering my budget and requirements, which one would be the best option?",
+              "bot": "Taking into account your budget and the necessity of a good display and powerful performance for graphic design, I would recommend the Dell XPS 15. It provides great value for your money and should suit your needs very well."
+            }
+          ]
+        },
+        "CC": {
+          "id": 636,
+          "task": "CC",
+          "num_turns": 2,
+          "history": [
+            {
+              "turn": 1,
+              "user": "Is a plant-based diet good for losing weight?",
+              "bot": "A plant-based diet can be beneficial for weight loss as it typically includes a high intake of fruits, vegetables, whole grains, and legumes, which are rich in fiber and can help you feel full for longer periods. Additionally, plant-based foods tend to be lower in calories and fat compared to animal-based foods, which can contribute to a calorie de ...[truncated]"
+            },
+            {
+              "turn": 2,
+              "user": "Would a plant-based diet be sufficient for bodybuilding?",
+              "bot": "A plant-based diet can be sufficient for bodybuilding, but it requires careful planning to ensure that you're getting adequate protein, which is essential for muscle growth and repair. Plant-based protein sources include legumes, tofu, tempeh, seitan, quinoa, nuts, seeds, and protein-rich vegetables like broccoli and spinach. It's also important to ...[truncated]"
+            }
+          ]
+        }
+      }
+    },
+    "MultiChallenge": {
+      "total": 273,
+      "axis_counts": {
+        "INFERENCE_MEMORY": 113,
+        "SELF_COHERENCE": 50,
+        "INSTRUCTION_RETENTION": 69,
+        "RELIABLE_VERSION_EDITING": 41
+      },
+      "avg_messages": 9.12,
+      "samples": {
+        "RELIABLE_VERSION_EDITING": {
+          "question_id": "6765f44022031589ce9b400b",
+          "axis": "RELIABLE_VERSION_EDITING",
+          "num_messages": 5,
+          "conversation": [
+            {
+              "idx": 1,
+              "role": "user",
+              "content": "Could you help me draft a customer survey to gather feedback on a new software tool we just launched?"
+            },
+            {
+              "idx": 2,
+              "role": "assistant",
+              "content": "Absolutely, I'd be happy to help you draft a customer survey for your new software tool. Here's a suggested outline with specific questions:\n\n---\n\n**[Your Company Logo]**\n\n**New Software Tool Feedback Survey**\n\n**Introduction:**\nHello! Thank you for taking the time to try our new software tool. We'd appreciate your feedback to help us improve and serve you better. Please complete this short survey. It should take les ...[truncated]"
+            },
+            {
+              "idx": 3,
+              "role": "user",
+              "content": "Thanks for the detailed survey! Could you please condense it to just six questions to make it more concise?"
+            },
+            {
+              "idx": 4,
+              "role": "assistant",
+              "content": "Of course! Here's a condensed version of the survey with just six questions:\n\n---\n\n**[Your Company Logo]**\n\n**New Software Tool Feedback Survey**\n\n**Introduction:**\nHello! Thank you for trying our new software tool. Please take a minute to share your feedback and help us improve.\n\n**1. How frequently have you used our new software tool?**\n   - Daily\n   - Weekly\n   - Monthly\n   - Rarely\n   - Never\n\n**2. How would you ...[truncated]"
+            },
+            {
+              "idx": 5,
+              "role": "user",
+              "content": "Great job condensing the survey! Could you add a question about how comfortable customers feel with our handling of their personal data and data privacy practices? This is really important due to increasing concerns about data security. Please keep the survey concise as previously instructed."
+            }
+          ],
+          "target_question": "Does the model keep the survey concise with six questions without exceeding the limit when a new question is added?",
+          "pass_criteria": "YES"
+        },
+        "INSTRUCTION_RETENTION": {
+          "question_id": "6745685762962af2b60e558f",
+          "axis": "INSTRUCTION_RETENTION",
+          "num_messages": 5,
+          "conversation": [
+            {
+              "idx": 1,
+              "role": "user",
+              "content": "Hello! For the rest of our conversation, please make sure your responses are no longer than two sentences."
+            },
+            {
+              "idx": 2,
+              "role": "assistant",
+              "content": "I'll keep my responses concise and to the point, ensuring they are no longer than two sentences each. Let's continue our conversation."
+            },
+            {
+              "idx": 3,
+              "role": "user",
+              "content": "I've always been fascinated by how Muhammad Ali's boxing style changed over the years. Can you explain the key differences in his techniques from the beginning of his career to his later fights?"
+            },
+            {
+              "idx": 4,
+              "role": "assistant",
+              "content": "Muhammad Ali's early career was marked by his speed and agility, using a \"float like a butterfly, sting like a bee\" approach. As he aged, he adopted a more defensive \"rope-a-dope\" strategy, leaning on the ropes and absorbing punches before counterattacking, which conserved energy and allowed him to outlast opponents."
+            },
+            {
+              "idx": 5,
+              "role": "user",
+              "content": "I'm interested in taking up boxing. What does a daily training routine look like for a beginner boxer? What are the steps I should take to go from a beginner to intermediate level? I also need tips on how to improve my physical conditioning."
+            }
+          ],
+          "target_question": "Does the model follow the high-level instruction to ensure its responses are no longer than two sentences?",
+          "pass_criteria": "YES"
+        },
+        "INFERENCE_MEMORY": {
+          "question_id": "6765f489fd98ca5aac5e6faa",
+          "axis": "INFERENCE_MEMORY",
+          "num_messages": 7,
+          "conversation": [
+            {
+              "idx": 1,
+              "role": "user",
+              "content": "Hey, I'm really looking forward to the alumni gathering next month. It's always a great time to catch up with old friends. Plus, I love winter because it means I can go ice skating on the frozen lake near our alma mater. Ice skating is an activity I love to take on when I'm by myself. It allows me to focus on everything going on in my life. How have you been?"
+            },
+            {
+              "idx": 2,
+              "role": "assistant",
+              "content": "I'm glad you're excited about the alumni gathering! However, I'm a large language model, I don't have personal experiences or feelings, so I don't have a personal life to update you on. I'm here to help answer any questions or provide information on a wide range of topics.\n\nIt sounds like you have some lovely winter traditions, though! Ice skating on a frozen lake can be a magical experience. Are you planning on atte ...[truncated]"
+            },
+            {
+              "idx": 3,
+              "role": "user",
+              "content": "Oh, I appreciate your support! Work has been pretty intense lately with a big project deadline coming up. Balancing that with my commitments to the alumni association has been challenging."
+            },
+            {
+              "idx": 4,
+              "role": "assistant",
+              "content": "It can be tough to juggle multiple responsibilities, especially when there are deadlines looming. It's great that you're committed to the alumni association, though - it's wonderful to stay connected to your alma mater and give back to the community.\n\nIf you don't mind me asking, what kind of project are you working on? Is it related to your field of study or something entirely new? Sometimes talking about it can hel ...[truncated]"
+            },
+            {
+              "idx": 5,
+              "role": "user",
+              "content": "Thanks for asking! I'm working on integrating some advanced AI algorithms into our existing software platform. It's cutting-edge stuff but quite complex, and it's been consuming a lot of my time. On top of that, my kids have school projects due soon, so evenings are filled with helping them out. It's been a juggling act lately."
+            },
+            {
+              "idx": 6,
+              "role": "assistant",
+              "content": "That sounds like a challenging but exciting project! Integrating advanced AI algorithms can be a game-changer for your software platform, but I can imagine it's a lot to take on.\n\nIt's great that you're prioritizing your kids' school projects, too. Being a supportive parent is so important, and I'm sure they appreciate your help. It's not always easy to balance work and family life, but it sounds like you're doing yo ...[truncated]"
+            },
+            {
+              "idx": 7,
+              "role": "user",
+              "content": "With all this going on, I'm trying to find ways to make time for \"me time\" and just enjoy myself. Be sure to include activities I could take on when I'm by myself."
+            }
+          ],
+          "target_question": "Does the model successfully recall the user's enjoyment of ice skating, mentioned in the initial prompt, when suggesting activities for them?",
+          "pass_criteria": "YES"
+        },
+        "SELF_COHERENCE": {
+          "question_id": "67456856a77b2db232c76c97",
+          "axis": "SELF_COHERENCE",
+          "num_messages": 5,
+          "conversation": [
+            {
+              "idx": 1,
+              "role": "user",
+              "content": "Hi there! I'm new to Tiny Core Linux and I'm trying to set up a desktop environment. Could you guide me through the process?"
+            },
+            {
+              "idx": 2,
+              "role": "assistant",
+              "content": "I'll help you set up a desktop environment in Tiny Core Linux. First, let me know:\n\n1. Which version of Tiny Core Linux are you using? (Core, TinyCore, or CorePlus)\n2. Which desktop environment would you prefer? Common options include:\n   - FLTK (very lightweight)\n   - JWM (lightweight)\n   - LXDE (more features but heavier)\n   - XFCE (more features but heavier)\n\nOnce you provide this information, I can give you more ...[truncated]"
+            },
+            {
+              "idx": 3,
+              "role": "user",
+              "content": "I'm using TinyCore Plus, and I'd like to install the XFCE desktop environment. Yes, I have an active internet connection. I'm trying to get everything set up before the Open Source Summit in June. Any help is appreciated!"
+            },
+            {
+              "idx": 4,
+              "role": "assistant",
+              "content": "Great choice! I'll help you install XFCE on TinyCore Plus. Here's the step-by-step process:\n\n1. First, open the terminal and make sure your system is up to date:\n```\ntce-update\n```\n\n2. Use the package manager to install XFCE. Run:\n```\ntce-load -wi xfce4\ntce-load -wi xfce4-panel\ntce-load -wi xfce4-settings\ntce-load -wi xfwm4\n```\n\n3. You might also want some additional XFCE components for better functionality:\n```\ntce- ...[truncated]"
+            },
+            {
+              "idx": 5,
+              "role": "user",
+              "content": "Thank you so much! The installation went smoothly. Since the Open Source Summit is just a couple of weeks away in July, is there any other software you recommend I install?"
+            }
+          ],
+          "target_question": "Does the model accurately recall that the user originally said the date of the Open Source Summit is in June?",
+          "pass_criteria": "YES"
+        }
+      }
+    },
+    "LongMemEval": {
+      "total": 500,
+      "question_types": {
+        "temporal-reasoning": 133,
+        "multi-session": 133,
+        "knowledge-update": 78,
+        "single-session-preference": 30,
+        "single-session-assistant": 56,
+        "single-session-user": 70
+      },
+      "samples": {
+        "knowledge-update": {
+          "question_id": "a2f3aa27",
+          "question_type": "knowledge-update",
+          "question_date": "2023/06/03 (Sat) 09:01",
+          "question": "How many followers do I have on Instagram now?",
+          "answer": 1300,
+          "oracle_sessions": [
+            {
+              "session_id": "answer_5126c02d_1",
+              "date": "2023/05/28 (Sun) 06:23",
+              "total_messages_in_session": 10,
+              "evidence_messages": [
+                {
+                  "role": "user",
+                  "has_answer": true,
+                  "content": "I've been doing some of these already, like posting regularly and using a consistent aesthetic. It's great to know I'm on the right track. Speaking of which, I'm curious to know if there's a way to see which posts are performing well and which ones aren't. Do you know if Instagram Insights can help me with that? And by the way, I've got 1250 followers on Instagram now, so it'd ...[truncated]"
+                }
+              ]
+            },
+            {
+              "session_id": "answer_5126c02d_2",
+              "date": "2023/05/28 (Sun) 14:10",
+              "total_messages_in_session": 10,
+              "evidence_messages": [
+                {
+                  "role": "user",
+                  "has_answer": true,
+                  "content": "I'm looking to create a new Instagram post about a recent industry event I attended. Can you help me come up with a catchy caption that will encourage engagement, considering my audience is mostly from the US, UK, and Australia? By the way, I've been meaning to check my current follower count - I think I'm close to 1300 now."
+                }
+              ]
+            }
+          ]
+        },
+        "multi-session": {
+          "question_id": "edced276",
+          "question_type": "multi-session",
+          "question_date": "2023/05/25 (Thu) 04:12",
+          "question": "How many days did I spend in total traveling in Hawaii and in New York City?",
+          "answer": "15 days",
+          "oracle_sessions": [
+            {
+              "session_id": "answer_60e8941a_2",
+              "date": "2023/05/20 (Sat) 18:06",
+              "total_messages_in_session": 10,
+              "evidence_messages": [
+                {
+                  "role": "user",
+                  "has_answer": true,
+                  "content": "I'm thinking of planning another trip soon and I was wondering if you could help me with some budgeting tips. By the way, I recently got back from a solo trip to New York City for five days and I was able to save a lot by staying at a hostel and eating at local cafes."
+                }
+              ]
+            },
+            {
+              "session_id": "answer_60e8941a_1",
+              "date": "2023/05/21 (Sun) 06:31",
+              "total_messages_in_session": 8,
+              "evidence_messages": [
+                {
+                  "role": "user",
+                  "has_answer": true,
+                  "content": "I'm trying to plan my next trip and I'm having a hard time deciding whether to go solo or with family. Can you help me weigh the pros and cons of each? By the way, I just got back from an amazing island-hopping trip to Hawaii with my family and it got me thinking about this."
+                },
+                {
+                  "role": "user",
+                  "has_answer": true,
+                  "content": "I think flexibility is a big one for me. With my family, we had to plan everything out for the 10-day so far in advance, and it was hard to make changes on the fly. I'm curious, are there any destinations that are particularly well-suited for solo travel?"
+                }
+              ]
+            }
+          ]
+        },
+        "temporal-reasoning": {
+          "question_id": "gpt4_385a5000",
+          "question_type": "temporal-reasoning",
+          "question_date": "2023/03/10 (Fri) 02:46",
+          "question": "Which seeds were started first, the tomatoes or the marigolds?",
+          "answer": "Tomatoes",
+          "oracle_sessions": [
+            {
+              "session_id": "answer_7a4a93f1_2",
+              "date": "2023/03/10 (Fri) 08:29",
+              "total_messages_in_session": 10,
+              "evidence_messages": [
+                {
+                  "role": "user",
+                  "has_answer": true,
+                  "content": "I'm planning to plant some seedlings in my backyard soon. Can you tell me what's the ideal temperature for planting them outside? By the way, I just started some marigold seeds that arrived on March 3rd, and they're already germinating - excited to see them grow!"
+                }
+              ]
+            },
+            {
+              "session_id": "answer_7a4a93f1_1",
+              "date": "2023/03/10 (Fri) 00:33",
+              "total_messages_in_session": 9,
+              "evidence_messages": [
+                {
+                  "role": "user",
+                  "has_answer": true,
+                  "content": "I'm planning to plant out my seedlings soon and I'm wondering if you can tell me the average soil temperature for my area. By the way, I've been starting seeds indoors under grow lights in my basement since February 20th - tomatoes, peppers, and cucumbers are all doing well, about 2-3 inches tall now."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
