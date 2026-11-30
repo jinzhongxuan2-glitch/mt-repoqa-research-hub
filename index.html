@@ -7,9 +7,9 @@
 
   <!-- KaTeX CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
-  <!-- Highlight.js Themes -->
-  <link id="hljs-light" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css" crossorigin="anonymous" />
-  <link id="hljs-dark" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github-dark.min.css" crossorigin="anonymous" disabled />
+  <!-- Highlight.js Browser CDN Themes -->
+  <link id="hljs-light" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.10.0/styles/github.min.css" crossorigin="anonymous" />
+  <link id="hljs-dark" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.10.0/styles/github-dark.min.css" crossorigin="anonymous" disabled />
 
   <style>
     :root {
@@ -26,9 +26,9 @@
       --quote-bg: #f8fafc;
       --quote-border: #6366f1;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --sidebar-w: 296px;
-      --toc-w: 236px;
-      --header-h: 60px;
+      --sidebar-w: 266px;
+      --toc-w: 204px;
+      --header-h: 58px;
     }
 
     [data-theme="dark"] {
@@ -202,7 +202,7 @@
       flex: 1;
       margin-left: var(--sidebar-w);
       margin-right: var(--toc-w);
-      padding: 24px 32px 64px;
+      padding: 20px 22px 64px;
       min-width: 0;
     }
     .doc-toolbar {
@@ -211,7 +211,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 16px;
+      margin: 0 auto 14px;
+      max-width: 1060px;
       padding: 10px 14px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -228,9 +229,9 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 32px 40px;
+      padding: 28px 34px;
       box-shadow: var(--shadow);
-      max-width: 960px;
+      max-width: 1060px;
       margin: 0 auto;
       overflow-x: hidden;
     }
@@ -238,10 +239,10 @@
     /* KPI Strip on Overview */
     .kpi-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
-      margin: 0 auto 18px;
-      max-width: 960px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 auto 16px;
+      max-width: 1060px;
     }
     .kpi-card {
       background: var(--surface);
@@ -352,6 +353,11 @@
       overflow-x: auto;
       text-align: center;
     }
+    .mermaid-box svg {
+      max-width: none !important;
+      height: auto;
+      min-height: 110px;
+    }
     .katex-display {
       overflow-x: auto;
       overflow-y: hidden;
@@ -425,6 +431,7 @@
       .drawer-backdrop.open { display: block; }
       .main-wrap { margin-left: 0; padding: 16px 12px 48px; }
       .doc-card { padding: 20px 16px; border-radius: 10px; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .brand-title { font-size: 13.5px; }
       .btn-text-hide-sm { display: none; }
     }
@@ -498,10 +505,10 @@
     </aside>
   </div>
 
-  <!-- Scripts (jsDelivr primary + graceful handling) -->
+  <!-- Scripts (jsDelivr Browser UMD builds) -->
   <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/common.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.10.0/highlight.min.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js" crossorigin="anonymous"></script>
 
   <script>
@@ -568,7 +575,7 @@
           startOnLoad: false,
           theme: theme === "dark" ? "dark" : "neutral",
           securityLevel: "loose",
-          flowchart: { htmlLabels: false, curve: "basis" }
+          flowchart: { useMaxWidth: false, htmlLabels: false, curve: "basis" }
         });
       }
     }
